@@ -14,7 +14,7 @@ Setting it up takes three steps:
 
 ## Choose a protocol [#choose-a-protocol]
 
-An agent's API supports three protocols, and you can enable more than one on the same agent. This page covers **AI SDK UI**. **AG-UI** provides the same chat flow for AG-UI clients, while **AHP** is built for clients that open the agent workspace directly, such as [VS Code](/connect-automate/vscode).
+An agent's API supports three protocols, and you can enable more than one on the same agent. This page covers **AI SDK UI**, and [Use AG-UI](#ag-ui) covers **AG-UI**, which provides the same chat flow for AG-UI clients. **AHP** is built for clients that open the agent workspace directly, such as [VS Code](/connect-automate/vscode).
 
 | | AI SDK UI | AG-UI | AHP v1 |
 | --- | --- | --- | --- |
@@ -34,11 +34,9 @@ An agent's API supports three protocols, and you can enable more than one on the
 
 Use AI SDK UI or AG-UI when putting an agent behind your own chat UI. Each turn is a single request, and an **Agent chat** key only allows chatting. Use AHP when the client needs to inspect the agent's full work (tool inputs and outputs, file diffs, and files) in addition to its replies.
 
-An AG-UI request uses a `RunAgentInput` payload where `threadId` identifies the conversation. Tool activity, plans, and notices arrive as `ACTIVITY_SNAPSHOT` events, and the session title arrives as a `CUSTOM` event named `session_info`. Keys, limits, and error responses are the same as described on this page.
-
 ## Add the API to the agent [#add-the-api]
 
-An agent only accepts API calls after its owner enables the API. Open the agent, go to **Integrations → Add integration**, select **API** under **Workflow**, choose **AI SDK UI**, and click **Add API**.
+An agent only accepts API calls after its owner enables the API. Open the agent, go to **Integrations → Add integration**, select **API** under **Workflow**, choose **AI SDK UI** (or **AG-UI**), and click **Add API**.
 
 ![Add the API to an agent](/images/add-api.png)
 
@@ -77,8 +75,9 @@ The request body's `id` (1 to 128 characters) identifies the conversation:
 The response is a `text/event-stream` with the header `x-vercel-ai-ui-message-stream: v1`. Event parts follow the AI SDK protocol, and the stream ends with `[DONE]`.
 
 - A turn can run for several minutes. A keepalive comment arrives every 15 seconds.
+- A turn that produces no output for 30 minutes ends with an error and is cancelled.
 - Request bodies can be up to 4 MiB, and a turn's text up to 128 KiB.
-- Only one turn runs at a time per conversation.
+- Only one turn runs at a time per conversation. A request sent while another turn is running returns `409` with `busy`.
 
 Errors are returned as an HTTP status before any stream begins, with a JSON body whose `reason` field provides a machine-readable code when available:
 
@@ -91,7 +90,9 @@ Errors are returned as an HTTP status before any stream begins, with a JSON body
 | `409` | A turn is still running in this conversation (`busy`), the agent moved since the last turn (`agent_moved`), or the turn an answer belongs to has already ended (`turn_ended`). Start a new conversation after `agent_moved`. |
 | `413` | Request body or turn text exceeds size limits. |
 | `422` | The API's Decision gate declined the turn (`declined`). |
-| `503` | Agent is offline, paused, or draining. |
+| `429` | The organization has reached its monthly session limit (`session_limit_reached`). |
+| `502` | The agent refused the turn for another reason, named in `reason`. |
+| `503` | Agent is offline, paused, or draining. When a retry soon may succeed, the response includes a `Retry-After` header in seconds. |
 
 ### What the stream carries [#what-the-stream-carries]
 
@@ -106,6 +107,8 @@ Errors are returned as an HTTP status before any stream begins, with a JSON body
 | `dynamic-tool` | An agent question (`agentconnect_ask`) or tool approval (`agentconnect_approval`); see [Questions and approvals](#questions-and-approvals). |
 
 A client that only renders text displays only the reply. Calling `stop()` in `useChat` only aborts the HTTP request: the turn still finishes, and its output is recorded in the session transcript in the console. Interrupted streams can't be resumed yet.
+
+If the stream ends before the turn does (the agent's daemon disconnects, the turn produces no output for 30 minutes, or the relay restarts), it ends with an `error` part. Except after 30 minutes of silence, the turn may keep running, and its output appears in the console.
 
 ## Questions and approvals [#questions-and-approvals]
 
@@ -183,6 +186,64 @@ All visitor conversations belong to the key's owner, and each visitor can only a
 
 This site's own route in the [`agentconnect-md/docs`](https://github.com/agentconnect-md/docs) repository goes further: it generates the chat ID server-side, stores it in an HttpOnly cookie per open tab, and starts a new conversation when the panel is cleared. See [`lib/ask-ai.ts`](https://github.com/agentconnect-md/docs/blob/main/lib/ask-ai.ts).
 
+## Use AG-UI [#ag-ui]
+
+To serve AG-UI clients, choose **AG-UI** when you [add the API](#add-the-api). Keys and limits are the same as for AI SDK UI. The Quickstart shows the endpoint, `<relay-url>/ag-ui/agents/<agent-id>/chat`, and each run is one `POST` with a `RunAgentInput` body:
+
+```bash
+curl -N "$AG_UI_URL" \
+  -H "Authorization: Bearer $AGENTCONNECT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"threadId":"thread-1","runId":"run-1","messages":[{"id":"m1","role":"user","content":"How do I install the daemon?"}]}'
+```
+
+- `threadId` (1 to 128 characters) identifies the conversation, the same way `id` does for AI SDK UI. `runId` is echoed on the run's `RUN_STARTED` and `RUN_FINISHED` events.
+- Only the text of the last user message is read. `tools`, `state`, `context`, and `forwardedProps` are ignored.
+- A request refused before the run starts gets the same HTTP statuses as above.
+
+From Node, `@ag-ui/client`'s `HttpAgent` sends runs and parses the events (`npm i @ag-ui/client`):
+
+```ts
+import { HttpAgent } from '@ag-ui/client'
+
+const agent = new HttpAgent({
+  url: process.env.AG_UI_URL!,
+  headers: { Authorization: `Bearer ${process.env.AGENTCONNECT_API_KEY}` },
+  threadId: 'thread-1' // the conversation; use the same threadId again to continue it
+})
+agent.addMessage({ id: '1', role: 'user', content: 'How do I install the daemon?' })
+await agent.runAgent(
+  {},
+  {
+    onTextMessageContentEvent: ({ event }) => void process.stdout.write(event.delta),
+    onRunErrorEvent: ({ event }) => console.error(event.code, event.message)
+  }
+)
+```
+
+The response is a `text/event-stream` of AG-UI events:
+
+| Event | Content |
+| --- | --- |
+| `RUN_STARTED` | The run has started. |
+| `TEXT_MESSAGE_START`, `TEXT_MESSAGE_CONTENT`, `TEXT_MESSAGE_END` | The agent's reply. |
+| `REASONING_START`, `REASONING_MESSAGE_*`, `REASONING_END` | The agent's thinking. |
+| `ACTIVITY_SNAPSHOT` | Tool activity (`activityType` `tool`, title and status only), the plan (`plan`), status notices (`notice`), and images the agent shared (`image`, caption only). A snapshot replaces the earlier one with the same `messageId`. |
+| `CUSTOM` named `session_info` | The session title. |
+| `RUN_FINISHED` | The run has ended. `outcome` is `{ "type": "cancelled" }` when the turn was stopped, for example from the console. |
+| `RUN_ERROR` | The run ended in an error. `message` describes it, and `code` names the cause. |
+
+Each message ID begins with a prefix unique to its run, so IDs stay unique across a thread.
+
+| `RUN_ERROR` `code` | Meaning |
+| --- | --- |
+| `turn_failed` | The agent's turn failed; `message` gives the reason. |
+| `daemon_disconnected` | The agent's daemon disconnected during the run. The turn may keep running, and its output appears in the console. |
+| `idle_timeout` | The turn produced no output for 30 minutes and was cancelled. |
+| `relay_shutdown` | The relay restarted during the run. The turn keeps running, and its output appears in the console. |
+
+Questions and approvals aren't sent to AG-UI callers. They wait in the console for someone who can answer them, and the run stays open in the meantime. A run with no output for 30 minutes ends with `idle_timeout`.
+
 ## Gate turns by a Decision [#decision-gate]
 
 Clicking **Add decision** on the API card applies the same filtering rules as a channel's **By decision** trigger: the agent only answers when the [Decision](/build-your-team/decisions) matches the incoming message, and the endpoint returns `422` otherwise. If a Decision can't be evaluated, the call proceeds as if no gate were set. **Recent evaluations** in the rule settings shows each call the gate evaluated and why; only members who can edit the agent can see it.
@@ -207,4 +268,4 @@ The agent receives untrusted input on every turn. Configure it accordingly:
 - **`404` "agent not found"**: The key's agent selection doesn't include this agent.
 - **`409` on a turn**: A turn is still running in this conversation. Wait for it to finish, or start a conversation with a new chat `id`.
 - **`409` `turn_ended` on an answer**: The turn waited 10 minutes without a response, or a new message replaced it. Send your request again in a new message.
-- **`503` right after a deployment**: The agent's daemon is reconnecting. Retry after a moment.
+- **`503` right after a deployment**: The agent's daemon is reconnecting. Retry after the number of seconds in the `Retry-After` header.
