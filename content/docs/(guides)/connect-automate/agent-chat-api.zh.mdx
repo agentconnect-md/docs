@@ -14,7 +14,7 @@ Agent 对话 API 可以把 Agent 接入任何基于 [AI SDK](https://ai-sdk.dev)
 
 ## 选择协议 [#choose-a-protocol]
 
-Agent 的 API 支持三种协议，同一个 Agent 可以同时启用多种。本页介绍 **AI SDK UI**；**AG-UI** 面向 AG-UI 客户端，提供同样的对话流程；**AHP** 则面向直接接入 Agent 工作区的完整客户端，例如 [VS Code](/connect-automate/vscode)。
+Agent 的 API 支持三种协议，同一个 Agent 可以同时启用多种。本页介绍 **AI SDK UI**，[使用 AG-UI](#ag-ui) 一节介绍 **AG-UI**，它面向 AG-UI 客户端，提供同样的对话流程；**AHP** 则面向直接接入 Agent 工作区的完整客户端，例如 [VS Code](/connect-automate/vscode)。
 
 | | AI SDK UI | AG-UI | AHP v1 |
 | --- | --- | --- | --- |
@@ -34,11 +34,9 @@ Agent 的 API 支持三种协议，同一个 Agent 可以同时启用多种。�
 
 如果你想把 Agent 放在自己的聊天界面后面，选择 AI SDK UI 或 AG-UI 即可：每轮只需发一次请求，而且 **Agent 对话** 密钥只能用于聊天。如果客户端除了回复之外，还需要查看 Agent 的工具输入输出、文件改动和工作区文件，则应选择 AHP。
 
-AG-UI 的请求体是 `RunAgentInput`，通过 `threadId` 标识会话。工具活动、计划和状态通知通过 `ACTIVITY_SNAPSHOT` 事件返回，会话标题通过名为 `session_info` 的 `CUSTOM` 事件返回。密钥、限制和错误返回与本页说明一致。
-
 ## 给 Agent 添加 API [#add-the-api]
 
-只有 Agent 的所有者为其添加 API 后，Agent 才会接受 API 调用。打开目标 Agent，进入 **集成 → 添加集成**，在 **工作流** 下选择 **API**，选中 **AI SDK UI** 后点击 **添加 API**。
+只有 Agent 的所有者为其添加 API 后，Agent 才会接受 API 调用。打开目标 Agent，进入 **集成 → 添加集成**，在 **工作流** 下选择 **API**，选中 **AI SDK UI**（或 **AG-UI**）后点击 **添加 API**。
 
 ![给 Agent 添加 API](/images/add-api.png)
 
@@ -77,8 +75,9 @@ curl -N "$CHAT_URL" \
 响应类型为 `text/event-stream`，附带响应头 `x-vercel-ai-ui-message-stream: v1`。事件结构遵循 AI SDK 协议，流以 `[DONE]` 结束。
 
 - 单轮对话可能运行数分钟，期间每 15 秒会收到一条保活注释。
+- 连续 30 分钟没有任何输出的轮次会以错误结束，并被取消。
 - 请求体上限为 4 MiB，单轮文本上限为 128 KiB。
-- 同一个会话同一时间只能运行一轮。
+- 同一个会话同一时间只能运行一轮。另一轮还在运行时发送的请求会返回 `409` 和 `busy`。
 
 如果请求被拒绝，接口会在事件流开始前返回对应 HTTP 状态码；存在机器可读错误原因时，JSON 响应体中的 `reason` 字段会给出对应错误码：
 
@@ -91,7 +90,9 @@ curl -N "$CHAT_URL" \
 | `409` | 该会话仍有正在运行的轮次（`busy`）、Agent 自上次对话后已迁移（`agent_moved`），或回答对应的轮次已经结束（`turn_ended`）。遇到 `agent_moved` 时请开启新会话。 |
 | `413` | 请求体或本轮文本超出大小限制。 |
 | `422` | API 的决策规则拒绝了这一轮（`declined`）。 |
-| `503` | Agent 离线、已暂停或正在排空。 |
+| `429` | 组织本月的会话数已达上限（`session_limit_reached`）。 |
+| `502` | Agent 因其他原因拒绝了这一轮，具体原因见 `reason`。 |
+| `503` | Agent 离线、已暂停或正在排空。稍后重试可能成功时，响应会带上 `Retry-After` 响应头（单位为秒）。 |
 
 ### 流里有什么 [#what-the-stream-carries]
 
@@ -106,6 +107,8 @@ curl -N "$CHAT_URL" \
 | `dynamic-tool` | Agent 的提问（`agentconnect_ask`）或工具审批（`agentconnect_approval`），详见[提问与审批](#questions-and-approvals)。 |
 
 只渲染文本的客户端只会展示回复正文。调用 `useChat` 的 `stop()` 只会中止本次 HTTP 请求，后台轮次仍会执行完成，输出结果也会记录到控制台的会话记录中。中断后的事件流暂不支持续传。
+
+如果事件流在轮次结束前中断（Agent 所在的 Daemon 断开连接、轮次连续 30 分钟没有输出，或 Relay 重启），流会以一个 `error` 部分结束。除了 30 分钟无输出的情况，轮次可能仍在继续运行，输出会出现在控制台中。
 
 ## 提问与审批 [#questions-and-approvals]
 
@@ -186,6 +189,64 @@ export default function Chat() {
 
 本站的代理路由位于 [`agentconnect-md/docs`](https://github.com/agentconnect-md/docs) 仓库，并做了进一步封装：由服务端生成 chat ID，按浏览器标签页存入 HttpOnly cookie，并在面板清空时开启新会话。可以参考 [`lib/ask-ai.ts`](https://github.com/agentconnect-md/docs/blob/main/lib/ask-ai.ts)。
 
+## 使用 AG-UI [#ag-ui]
+
+要接入 AG-UI 客户端，在[添加 API](#add-the-api) 时选择 **AG-UI** 即可。密钥和限制与 AI SDK UI 相同。快速开始中会显示对话接口 `<relay-url>/ag-ui/agents/<agent-id>/chat`，每次运行发送一个请求体为 `RunAgentInput` 的 `POST` 请求：
+
+```bash
+curl -N "$AG_UI_URL" \
+  -H "Authorization: Bearer $AGENTCONNECT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"threadId":"thread-1","runId":"run-1","messages":[{"id":"m1","role":"user","content":"How do I install the daemon?"}]}'
+```
+
+- `threadId`（1 到 128 个字符）用于标识会话，作用与 AI SDK UI 的 `id` 相同。`runId` 会原样出现在本次运行的 `RUN_STARTED` 和 `RUN_FINISHED` 事件中。
+- 只读取最后一条用户消息的文本，`tools`、`state`、`context` 和 `forwardedProps` 都会被忽略。
+- 运行开始前被拒绝的请求，返回与上文相同的 HTTP 状态码。
+
+在 Node 中，可以用 `@ag-ui/client` 的 `HttpAgent` 发送请求并解析事件（`npm i @ag-ui/client`）：
+
+```ts
+import { HttpAgent } from '@ag-ui/client'
+
+const agent = new HttpAgent({
+  url: process.env.AG_UI_URL!,
+  headers: { Authorization: `Bearer ${process.env.AGENTCONNECT_API_KEY}` },
+  threadId: 'thread-1' // the conversation; use the same threadId again to continue it
+})
+agent.addMessage({ id: '1', role: 'user', content: 'How do I install the daemon?' })
+await agent.runAgent(
+  {},
+  {
+    onTextMessageContentEvent: ({ event }) => void process.stdout.write(event.delta),
+    onRunErrorEvent: ({ event }) => console.error(event.code, event.message)
+  }
+)
+```
+
+响应是由 AG-UI 事件组成的 `text/event-stream`：
+
+| 事件 | 内容 |
+| --- | --- |
+| `RUN_STARTED` | 运行开始。 |
+| `TEXT_MESSAGE_START`、`TEXT_MESSAGE_CONTENT`、`TEXT_MESSAGE_END` | Agent 的回复内容。 |
+| `REASONING_START`、`REASONING_MESSAGE_*`、`REASONING_END` | Agent 的思考过程。 |
+| `ACTIVITY_SNAPSHOT` | 工具活动（`activityType` 为 `tool`，仅包含标题和状态）、执行计划（`plan`）、状态提示（`notice`），以及 Agent 分享的图片（`image`，仅包含说明文字）。`messageId` 相同的新快照会替换旧快照。 |
+| 名为 `session_info` 的 `CUSTOM` | 会话标题。 |
+| `RUN_FINISHED` | 运行结束。轮次被停止时（例如在控制台中停止），`outcome` 为 `{ "type": "cancelled" }`。 |
+| `RUN_ERROR` | 运行因错误结束。`message` 描述错误，`code` 给出原因。 |
+
+每个消息 ID 都以本次运行独有的前缀开头，因此在同一个 thread 中不会重复。
+
+| `RUN_ERROR` 的 `code` | 含义 |
+| --- | --- |
+| `turn_failed` | Agent 这一轮执行失败，原因见 `message`。 |
+| `daemon_disconnected` | 运行期间 Agent 所在的 Daemon 断开了连接。轮次可能仍在继续运行，输出会出现在控制台中。 |
+| `idle_timeout` | 轮次连续 30 分钟没有输出，已被取消。 |
+| `relay_shutdown` | 运行期间 Relay 重启。轮次仍在继续运行，输出会出现在控制台中。 |
+
+AG-UI 不会把提问和审批交给调用方。它们会在控制台中等待有权处理的人回复，其间本次运行保持打开。连续 30 分钟没有输出的运行会以 `idle_timeout` 结束。
+
 ## 用决策筛选对话 [#decision-gate]
 
 点击 API 卡片上的 **添加决策**，即可应用与频道 **按决策** 相同的过滤规则：只有当[决策](/build-your-team/decisions)匹配传入消息时 Agent 才会回复，否则接口返回 `422`。如果决策无法评估，请求会按未配置决策规则放行。规则中的 **最近评估** 会列出每次被评估的请求和判断依据，仅能编辑该 Agent 的成员可见。
@@ -210,4 +271,4 @@ Agent 在每一轮收到的都是不可信输入，请按以下要求做好隔�
 - **`404` “agent not found”**：密钥选中的 Agent 列表中不包含该 Agent。
 - **发送一轮时返回 `409`**：该会话仍有正在运行的轮次。等待其完成，或换一个新的 chat `id`。
 - **提交回答时返回 `409` `turn_ended`**：该轮等待超过 10 分钟已自动取消，或被新消息替换。请发一条新消息重新提问。
-- **部署后立即出现 `503`**：Agent 所在的 Daemon 正在重连，稍后重试即可。
+- **部署后立即出现 `503`**：Agent 所在的 Daemon 正在重连，按 `Retry-After` 响应头给出的秒数等待后重试即可。
