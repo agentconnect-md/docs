@@ -1,6 +1,7 @@
 {
   "pages": [
     "sessions",
+    "artifacts",
     "permissions-overview",
     "single-sign-on",
     "billing-and-usage",

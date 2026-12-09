@@ -261,7 +261,30 @@ docker compose --env-file compose.env -f compose.yaml -f compose.file-transfer.y
 
 - **生命周期规则**：让 `<prefix>/src/`（无前缀时为 `src/`）下带 `ac-cache=pending` 标签的对象在 2 天后自动过期。未配置该规则时，控制平面会拒绝传输，并在日志中输出需要添加的规则。完整规则文档以及 AWS 和 MinIO 命令见 [Chart README](https://github.com/agentconnect-md/agentconnect/blob/main/charts/agentconnect/README.md#bucket-lifecycle-rules)。
 - **CORS 规则**：允许控制台源地址发起 `GET` 和 `PUT` 请求，并放行 `content-type`、`x-amz-checksum-sha256` 和 `x-amz-tagging` 请求头。
-- **权限**：密钥对需要对 `<prefix>/src/*/transfer/` 具备 `s3:PutObject`、`s3:PutObjectTagging` 和 `s3:GetObject` 权限，并对存储桶具备 `s3:GetLifecycleConfiguration` 权限。
+- **权限**：密钥对需要对 `<prefix>/src/*/transfer/` 具备 `s3:PutObject`、`s3:PutObjectTagging` 和 `s3:GetObject` 权限，并对存储桶具备 `s3:GetLifecycleConfiguration` 权限。使用[工件](#artifacts)时，还需要对 `<prefix>/src/*/artifact/` 授予 `s3:PutObject`、`s3:PutObjectTagging`、`s3:GetObject` 和 `s3:DeleteObject`。
+
+## 工件 [#artifacts]
+
+[工件](/operate-govern/artifacts)存放在上面的对象存储中，并在**内容域名**上渲染。内容域名是一个通配域名，必须位于单独的可注册域名下，例如 `example-usercontent.net`，每个修订版本都在自己的源上运行。两者缺一时工件处于关闭状态：Agent 不会获得工件工具，控制台会提示未启用工件。已经发布的内容会保留，两者都配置好后会重新出现。
+
+在传给 Compose 的 env 文件中设置该域名，然后重建控制平面和 Web 服务：
+
+```dotenv
+ARTIFACTS_CONTENT_DOMAIN=example-usercontent.net
+```
+
+如果该值是 IP 地址、单标签名称或 `localhost`，或者与栈中任何一个源同属一个可注册域名（控制台、控制平面、Relay、Logto 或对象存储），控制平面会拒绝启动。因此不能使用控制台域名的子域名。
+
+内容域名要在 443 端口提供服务，因为修订版本的源不带端口；还需要把 `*.example-usercontent.net` 的通配 DNS 指向 Docker 主机，并配置通配证书。为它单独配置一个反向代理站点，只转发到 Web 服务，确保在这个域名上永远访问不到 `/cp` 和 `/relay`。使用 Caddy 时，在你自己的覆盖文件中添加：
+
+```text
+https://*.example-usercontent.net {
+    tls internal
+    reverse_proxy web:8080
+}
+```
+
+`tls internal` 只适用于客户端信任 Caddy CA 的局域网；公网域名需要通过 DNS 质询申请通配证书。如果栈前面的边缘服务会做机器人质询，请为内容域名豁免：修订版本在框架中加载，无法完成质询。证书和局域网域名解析的细节见仓库中的 [Caddy HTTPS 指南](https://github.com/agentconnect-md/agentconnect/blob/main/docs/self-host-caddy-https.md#artifacts-and-the-content-domain)。
 
 ## 私有证书颁发机构 [#private-certificate-authorities]
 

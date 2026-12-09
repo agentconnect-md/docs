@@ -1,0 +1,104 @@
+---
+title: "Artifacts"
+icon: Shapes
+description: "Open, share, and revise the pages, documents, and files your agents publish. Artifacts keep every revision and outlive the session that made them."
+---
+
+import imgArtifactViewer from '@/public/images/artifact-viewer.png'
+import imgArtifactsPage from '@/public/images/artifacts-page.png'
+import imgArtifactShare from '@/public/images/artifact-share.png'
+import imgArtifactRevision from '@/public/images/artifact-revision.png'
+
+An artifact is a deliverable an agent publishes for people to open in the console: an interactive HTML page, a Markdown report, a spreadsheet, slides, a PDF, or an image. Each publication adds a revision, so the work keeps its history. An artifact belongs to a person rather than to the session or agent that made it, and stays until someone deletes it.
+
+<Image src={imgArtifactViewer} alt="A pipeline chart artifact open in the viewer, beside the task thread whose card published it" width={900} />
+
+## Ask an agent for an artifact
+
+Ask for the deliverable in any conversation, for example _Build a dashboard of Q4 sales and publish it as an artifact_. The agent writes the files in its workspace, then publishes a single file or a whole directory. Nothing becomes an artifact unless the agent publishes it.
+
+Each publication posts a card in the conversation with the title, revision, and size, plus **Open** and **Download**. In the console, the artifact opens beside the conversation, so you can keep asking for changes while you look at it. On a chat platform, the agent replies with a link to the artifact in the console, which asks you to sign in.
+
+To change an artifact, ask the agent again. It builds on the latest revision and publishes a new one, and earlier cards show **Newer revision available**.
+
+### What the viewer shows
+
+| Published file                     | Opens as                                                   |
+| ---------------------------------- | ---------------------------------------------------------- |
+| HTML, one file or a whole site     | A running page, isolated from the console                  |
+| Markdown                           | A rendered document, including the images it references    |
+| Images and SVG                     | An image                                                   |
+| PDF                                | An embedded document                                       |
+| Word (DOCX) and PowerPoint (PPTX)  | An approximate preview, with the original to download      |
+| Excel (XLSX, XLS), ODS, CSV, TSV   | A read-only table; CSV and TSV can switch to their source  |
+| Code, plain text, and JSON         | Highlighted source                                         |
+| Anything else                      | Its name and size, with **Download**                       |
+
+An artifact is static files, with no server or database behind it. One revision holds up to 200 files and 200 MB.
+
+## Find artifacts
+
+Open **Artifacts** in the sidebar. The first menu switches between **My artifacts**, what you own, and **Shared with me**, what others shared with you, with a conversation or group you're in, or with the whole organization. Filter by agent or type, and click a row to open it. Each row's menu also has **Open session** or **Fork**, **Share**, **Move to…**, **Rename**, and **Delete**, as your role allows. An artifact's **Details** link to the session it was created in, while you can still open that session.
+
+<Image src={imgArtifactsPage} alt="The Artifacts page under My artifacts with a folder, a page, and a document, and the row menu open on the dashboard" width={900} />
+
+### Folders
+
+Click **New folder** under **My artifacts** to group artifacts. A folder is shared the same way as an artifact, and everything in it gets the access the folder grants. A single artifact can grant more than its folder, never less.
+
+Use **Move to…** to move an artifact or a folder. A move needs Editor access to both the item and the destination, and anyone who could open the item only through its old folder loses access; the dialog lists them before you confirm. Deleting a folder deletes only the folder: everything in it goes back to its owner's top level.
+
+## Share an artifact
+
+Click **Share** in the viewer or in a row's menu. Access is granted by role:
+
+| Role   | Can                                                                    |
+| ------ | ---------------------------------------------------------------------- |
+| Viewer | Open, download, see revisions, and fork                                |
+| Editor | Also have an agent revise it, restore a revision, rename, and move it |
+| Owner  | Also change who has access, transfer ownership, and delete it          |
+
+Only the owner changes access. Everyone else sees the dialog read-only, with **Copy link**.
+
+- **People with access**: Add organization members or groups, each with a role. A chat user who hasn't [linked an account](/how-to-guides/linked-accounts) yet can be added as `platform:workspace:user`, and the entry takes effect once they link.
+- **General access**: Choose **Restricted** (only the people listed), anyone in the conversation the artifact was created in, everyone in the organization, or **Anyone with the link**. Each choice except Restricted also sets Viewer or Editor.
+
+An artifact created in a channel conversation starts as viewable by anyone in that conversation, so people can open it from its card. Membership is checked each time: someone who joins the channel later can open it, and someone who leaves can't. An artifact from a private session starts as Restricted.
+
+**Anyone with the link** opens the latest revision without signing in, and shows each new revision as soon as it's published. Copies already downloaded can't be recalled. Choosing another option turns the link off at once, choosing Anyone with the link again brings back the same address, and **Reset link** gives it a new one.
+
+To hand an artifact over, open the menu next to a person on the list and choose **Transfer ownership**. You stay on the list as an Editor.
+
+Sharing with anyone who has the link, transferring ownership, and removing yourself ask you to confirm. Every other change applies at once and can be changed back.
+
+<Image src={imgArtifactShare} alt="The Share dialog with the owner on the list and general access set to anyone with the link as Viewer" width={480} />
+
+### What agents can do
+
+An agent acts as the person who started its turn: it can find, revise, and share only the artifacts that person can, with that person's role. A scheduled run acts as the person who created the schedule. Asking an agent to share an artifact works only when you're its owner.
+
+## Revisions
+
+The revision menu in the viewer lists earlier revisions with their time and agent. On an older revision, a notice offers **View latest**, and owners and editors can **Restore this revision**: its content becomes the newest revision, and every revision stays in the history. Links always open the latest revision.
+
+<Image src={imgArtifactRevision} alt="Revision 1 of a dashboard with the notice that revision 2 is available, View latest, Restore this revision, and Fork in the header" width={900} />
+
+The latest revision is kept until the artifact is deleted. Older revisions are removed once they're older than the **Expire sessions** setting of the daemon that published them. Deleting the session or the agent doesn't affect an artifact.
+
+## Open a session or fork
+
+On the Artifacts page and on an artifact's own page, **Open session** (owners and editors) takes you back to your own last session on the artifact: the web conversation where you last had it revised, or the conversation that started the task that published it. Without one, it starts a new session with the agent that made the artifact, or another agent you choose, with the request filled in for you to finish. **Fork** (viewers, and anyone looking at an older revision) makes your own private copy right away and opens it beside a new session.
+
+## Delete an artifact
+
+Only the owner or an organization owner can delete an artifact. Deleting removes every revision and link at once and can't be undone.
+
+## For organization owners
+
+- **Public links**, in the Artifacts page's first menu, lists every artifact and folder that anyone with the link can open. You can revoke or reset a link, or delete the artifact, without opening it.
+- Members' Restricted artifacts stay hidden from you. When a member leaves the organization, their artifacts pass to the organization owners.
+- A plan can set a total artifact storage limit for the organization. Once it's reached, publishing fails until artifacts that are no longer needed are deleted.
+
+## Self-hosting
+
+Artifacts need an object store and a content domain. Without both, agents don't get the artifact tools and the console says artifacts aren't enabled. See [Docker Compose configuration](/self-hosting/docker-compose/configuration#artifacts) or [Deploy with Helm](/self-hosting/kubernetes/deploy#artifacts).

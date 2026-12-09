@@ -261,7 +261,30 @@ The bucket also needs:
 
 - **A lifecycle rule**: Expire objects tagged `ac-cache=pending` under `<prefix>/src/` (or `src/` with no prefix) after 2 days. Until this rule exists, the Control Plane refuses transfers and logs the rule to add. See the [chart README](https://github.com/agentconnect-md/agentconnect/blob/main/charts/agentconnect/README.md#bucket-lifecycle-rules) for the exact rule JSON and AWS/MinIO commands.
 - **A CORS rule**: Allow the console origin for `GET` and `PUT`, along with the `content-type`, `x-amz-checksum-sha256`, and `x-amz-tagging` headers.
-- **Permissions**: Grant the key pair `s3:PutObject`, `s3:PutObjectTagging`, and `s3:GetObject` under `<prefix>/src/*/transfer/`, plus `s3:GetLifecycleConfiguration` on the bucket.
+- **Permissions**: Grant the key pair `s3:PutObject`, `s3:PutObjectTagging`, and `s3:GetObject` under `<prefix>/src/*/transfer/`, plus `s3:GetLifecycleConfiguration` on the bucket. For [artifacts](#artifacts), also grant `s3:PutObject`, `s3:PutObjectTagging`, `s3:GetObject`, and `s3:DeleteObject` under `<prefix>/src/*/artifact/`.
+
+## Artifacts
+
+[Artifacts](/operate-govern/artifacts) are stored in the object store above and rendered on a **content domain**: a wildcard domain on a registrable domain of its own, such as `example-usercontent.net`, where each revision runs at its own origin. Without both, artifacts are off: agents don't get the artifact tools and the console says artifacts aren't enabled. Anything already published is kept and comes back once both are configured.
+
+Set the domain in the env file you pass to Compose, then recreate the Control Plane and Web services:
+
+```dotenv
+ARTIFACTS_CONTENT_DOMAIN=example-usercontent.net
+```
+
+The Control Plane refuses to start when the value is an IP address, a single-label name, or `localhost`, or when it shares a registrable domain with any origin the stack uses: the console, the Control Plane, the Relay, Logto, or the object store. A subdomain of the console's domain is therefore refused.
+
+Serve the content domain on port 443, because revision origins carry no port, with wildcard DNS for `*.example-usercontent.net` pointing at the Docker host and a wildcard certificate. Give it a reverse-proxy site of its own that forwards only to the Web service, so `/cp` and `/relay` are never reachable on it. With Caddy, add the block in your own override file:
+
+```text
+https://*.example-usercontent.net {
+    tls internal
+    reverse_proxy web:8080
+}
+```
+
+Use `tls internal` only on a LAN whose clients trust the Caddy CA; a public domain needs a wildcard certificate from a DNS challenge. If an edge in front of the stack challenges bots, exempt the content domain: revisions load in a frame where no challenge can be passed. The repository's [Caddy HTTPS guide](https://github.com/agentconnect-md/agentconnect/blob/main/docs/self-host-caddy-https.md#artifacts-and-the-content-domain) covers certificates and LAN name resolution.
 
 ## Private certificate authorities
 
