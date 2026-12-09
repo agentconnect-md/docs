@@ -239,6 +239,23 @@ The chart and AgentConnect don't configure external buckets automatically. Apply
 
 See the chart's [Source Cache reference](https://github.com/agentconnect-md/agentconnect/blob/main/charts/agentconnect/README.md#source-cache) for the exact rule and CORS documents, AWS and MinIO commands, and all limits.
 
+### Artifacts
+
+[Artifacts](/operate-govern/artifacts) are stored in the object store above and rendered on a **content domain**: a wildcard domain on a registrable domain of its own, such as `example-usercontent.net`, where each revision runs at its own origin. Without both, artifacts are off: agents don't get the artifact tools and the console says artifacts aren't enabled. Anything already published is kept and comes back once both are configured.
+
+```yaml
+artifacts:
+  contentDomain: example-usercontent.net
+```
+
+The chart renders a separate HTTPRoute for `*.example-usercontent.net` whose only backend is the web service. Provide at your edge:
+
+- Wildcard DNS for `*.example-usercontent.net` pointing at the Gateway.
+- A wildcard certificate served on port 443, because revision origins carry no port. Most ACME issuers grant a wildcard only through a DNS-01 challenge.
+- A Gateway listener that accepts the wildcard host.
+
+The Control Plane refuses to start when the domain is an IP address, a single-label name, or `localhost`, or when it shares a registrable domain with any origin the deployment uses, such as `publicUrl`, the API, MCP, and relay hosts, the identity provider, or the object store. A subdomain of the console's domain is therefore refused. If your edge challenges bots, exempt the content domain: revisions load in a frame where no challenge can be passed. An external bucket needs no extra permissions, since `<prefix>/src/*` already covers artifacts.
+
 ## 3. Install AgentConnect
 
 Install the version you verified:
