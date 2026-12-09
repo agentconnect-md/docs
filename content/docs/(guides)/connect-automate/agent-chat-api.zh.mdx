@@ -191,7 +191,7 @@ export default function Chat() {
 
 ## 使用 AG-UI [#ag-ui]
 
-要接入 AG-UI 客户端，在[添加 API](#add-the-api) 时选择 **AG-UI** 即可。密钥和限制与 AI SDK UI 相同。快速开始中会显示对话接口 `<relay-url>/ag-ui/agents/<agent-id>/chat`，每次运行发送一个请求体为 `RunAgentInput` 的 `POST` 请求：
+要接入 AG-UI 客户端，在[添加 API](#add-the-api) 时选择 **AG-UI** 即可。密钥和限制与 AI SDK UI 相同。快速开始中会显示对话接口 `<relay-url>/ag-ui/agents/<agent-id>/chat`，每轮对话发送一个请求体为 `RunAgentInput` 的 `POST` 请求：
 
 ```bash
 curl -N "$AG_UI_URL" \
@@ -200,9 +200,9 @@ curl -N "$AG_UI_URL" \
   -d '{"threadId":"thread-1","runId":"run-1","messages":[{"id":"m1","role":"user","content":"How do I install the daemon?"}]}'
 ```
 
-- `threadId`（1 到 128 个字符）用于标识会话，作用与 AI SDK UI 的 `id` 相同。`runId` 会原样出现在本次运行的 `RUN_STARTED` 和 `RUN_FINISHED` 事件中。
+- `threadId`（1 到 128 个字符）用于标识会话，作用与 AI SDK UI 的 `id` 相同。`runId` 会原样出现在该轮的 `RUN_STARTED` 和 `RUN_FINISHED` 事件中。
 - 只读取最后一条用户消息的文本，`tools`、`state`、`context` 和 `forwardedProps` 都会被忽略。
-- 运行开始前被拒绝的请求，返回与上文相同的 HTTP 状态码。
+- 在开始前被拒绝的请求，返回与上文相同的 HTTP 状态码。
 
 在 Node 中，可以用 `@ag-ui/client` 的 `HttpAgent` 发送请求并解析事件（`npm i @ag-ui/client`）：
 
@@ -228,15 +228,15 @@ await agent.runAgent(
 
 | 事件 | 内容 |
 | --- | --- |
-| `RUN_STARTED` | 运行开始。 |
+| `RUN_STARTED` | 本轮开始。 |
 | `TEXT_MESSAGE_START`、`TEXT_MESSAGE_CONTENT`、`TEXT_MESSAGE_END` | Agent 的回复内容。 |
 | `REASONING_START`、`REASONING_MESSAGE_*`、`REASONING_END` | Agent 的思考过程。 |
 | `ACTIVITY_SNAPSHOT` | 工具活动（`activityType` 为 `tool`，仅包含标题和状态）、执行计划（`plan`）、状态提示（`notice`），以及 Agent 分享的图片（`image`，仅包含说明文字）。`messageId` 相同的新快照会替换旧快照。 |
 | 名为 `session_info` 的 `CUSTOM` | 会话标题。 |
-| `RUN_FINISHED` | 运行结束。轮次被停止时（例如在控制台中停止），`outcome` 为 `{ "type": "cancelled" }`。 |
-| `RUN_ERROR` | 运行因错误结束。`message` 描述错误，`code` 给出原因。 |
+| `RUN_FINISHED` | 本轮结束。轮次被停止时（例如在控制台中停止），`outcome` 为 `{ "type": "cancelled" }`。 |
+| `RUN_ERROR` | 本轮因错误结束。`message` 描述错误，`code` 给出原因。 |
 
-每个消息 ID 都以本次运行独有的前缀开头，因此在同一个 thread 中不会重复。
+每个消息 ID 都带有本轮独有的前缀，因此在同一个 thread 中不会重复。
 
 | `RUN_ERROR` 的 `code` | 含义 |
 | --- | --- |
@@ -245,7 +245,7 @@ await agent.runAgent(
 | `idle_timeout` | 轮次连续 30 分钟没有输出，已被取消。 |
 | `relay_shutdown` | 运行期间 Relay 重启。轮次仍在继续运行，输出会出现在控制台中。 |
 
-AG-UI 不会把提问和审批交给调用方。它们会在控制台中等待有权处理的人回复，其间本次运行保持打开。连续 30 分钟没有输出的运行会以 `idle_timeout` 结束。
+AG-UI 不会把提问和审批交给调用方。它们会在控制台中等待有权处理的人回复，等待期间事件流保持打开；连续 30 分钟没有输出时，以 `idle_timeout` 结束。
 
 ## 用决策筛选对话 [#decision-gate]
 
