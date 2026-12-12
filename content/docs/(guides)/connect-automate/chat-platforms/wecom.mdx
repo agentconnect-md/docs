@@ -50,9 +50,47 @@ On your agent's page, open **Integrations → Add integration → WeCom**, paste
 
 See [In-conversation commands](/connect-automate/integrations-overview#in-conversation-commands) for stopping, cancelling, queuing, and changing supported session settings.
 
+## Conversation archive
+
+WeCom gives smart bots no conversation history, so the agent sees only the messages sent to it. If your organization has WeCom's conversation archive, you can connect it to the bot. The agent then keeps notes on every archived conversation, organization owners can have the agent read archived conversations, and the console and the agent show group and member names from the archive.
+
+### Set up an archive server
+
+A separate archive server pulls and keeps the archive. It holds WeCom's archive Secret and the private key that decrypts messages, and keeps pulling, decrypting, and storing messages from WeCom. AgentConnect reads from it with an access token. It doesn't store the archive Secret or keep its own copy of the archive: what an agent reads stays in the transcript of the session that read it, on the daemon, until that session's content is [deleted under its retention period](/operate-govern/sessions#retention-and-cleanup). AgentConnect doesn't ship an archive server: your organization runs one per WeCom organization, implementing AgentConnect's [archive server contract](https://github.com/agentconnect-md/agentconnect/blob/main/docs/designs/wecom-conversation-archive.md#5-the-server-contract). For help setting up an archive server, email [contact@agentconnect.md](mailto:contact@agentconnect.md). The agent's daemon must be able to reach its address. A self-hosted daemon can use a private address; the managed pool reaches public addresses only.
+
+In the WeCom admin console:
+
+1. Enable the conversation archive and choose the members to archive. Which conversations are archived is decided entirely in WeCom; AgentConnect adds no filter of its own.
+2. Set the message encryption public key and get the archive Secret. Configure the Secret and the matching private key on the archive server.
+3. Add the archive server's egress IPs as trusted IPs. Once connected, the archive's status lists them under **Trusted IPs to list in WeCom**.
+
+WeCom keeps archived messages for five days only. If the archive server stops pulling for longer, the messages in between are lost and the status shows **Possible gap**. Under WeCom's rules, telling members and outside contacts that their conversations are archived is your organization's responsibility; AgentConnect adds no notice of its own.
+
+### Connect the archive
+
+Only organization owners can connect the archive. Open **Integrations → Messaging apps → WeCom**, expand **Advanced**, enter the **Archive server address** and **Access token** under **Conversation archive**, and save. You can also fill them in under **Advanced** when you create the bot. The first time you save, the console asks you to confirm once who can see what afterward (see [Read archived conversations](#read-archived-conversations)).
+
+The access token can't be read back once saved, and it's only sent to the address it was saved with: changing the address requires entering the token again. Other members can see the address and the status but can't change them. The daemon checks the archive server when you save and every 10 minutes after that. The status shows the last successful pull, or why pulling fails, for example WeCom rejecting the archive Secret or the egress IP not being trusted.
+
+### Notes on archived conversations
+
+Notes are on by default once the archive is connected. When an archived conversation has had no new message for a while (30 minutes by default), the agent writes notes on it: action items (who owes what), the current decisions and open questions, and anything it couldn't read, in the conversation's own language. When the conversation gets new messages and goes quiet again, the agent rewrites the same notes; earlier versions are kept under the artifact [revision](/operate-govern/artifacts#revisions) rules. Notes cover only conversations with new messages after the archive is connected; earlier conversations aren't backfilled.
+
+Open **Notes** in the console to read them, with the source conversation beside each one. The source conversation is read from the archive server each time you view it. Notes are [artifacts](/operate-govern/artifacts) that only organization owners can see. Owners can share notes like any other artifact: anyone in the organization who can see the notes can also see the source conversation, while a public link shows the notes only. The agent maintains the notes; nobody can edit them by hand.
+
+Under **Conversation archive**, you can turn **Notes** off or change **Write after no new messages for** (10 minutes to 1 day). Turning notes off stops new notes and keeps the existing ones.
+
+### Read archived conversations
+
+The agent reads the archive only on behalf of an organization owner. An owner can have the agent list the archived conversations with recent messages and read their text; for images, files, and other messages, the agent sees only the kind of message. The agent can't send messages into an archived conversation. Members can't yet have the agent read archived conversations they took part in.
+
+A [schedule](/connect-automate/triggers-automation/schedules) reads as the person who last edited it. A schedule an owner last edited can read the whole archive, for example to read new conversations every hour and suggest what's worth keeping as [Knowledge](/build-your-team/knowledge) entries. What a run reads is visible to whoever can see the schedule. To keep it from the whole organization, set the schedule's **Visibility** to **Selected**. When a run posts into a conversation whose access the organization syncs, it's visible to whoever can see that conversation's sessions instead.
+
+Much of the archived text is written by people outside your organization. AgentConnect hands what the agent reads from the archive to it marked as untrusted, private content; keep this in mind before letting a schedule act on it automatically.
+
 ## Notes
 
-- WeCom doesn't share group or member names with smart bots, so the Console lists conversations as `WeCom group · <tag>` and people as `WeCom member · <tag>`, or by account ID when WeCom sends a readable one.
+- WeCom doesn't share group or member names with smart bots. With the [conversation archive](#conversation-archive) connected, the console and the agent use the archive's group and member names, and a group without a name reads as a few of its members. Without a name, a group reads as the members who messaged the bot there, and a person by their account ID; when the account ID isn't readable, they read as `WeCom group · <tag>` and `WeCom member · <tag>`.
 - WeCom doesn't provide reactions or typing indicators for smart bots, so the streamed reply itself is the first sign the agent is working.
 - WeCom limits a bot to 30 messages per minute and 1,000 per hour in each conversation. Near the limit, streamed updates refresh less often. If WeCom rejects part of an answer, the full text stays available in the session.
 - The daemon downloads attachments when they arrive and keeps them for 24 hours. After that, or after a daemon restart, send the file again.
@@ -63,3 +101,5 @@ See [In-conversation commands](/connect-automate/integrations-overview#in-conver
 ## Self-hosting
 
 WeCom is disabled by default on self-hosted deployments. Enable it with `features.wecom` in the Helm chart. On Docker Compose, add `wecom` to `FEATURE_FLAGS` in [`compose.env`](/self-hosting/docker-compose/configuration#compose-environment) and recreate `web`. Until the flag is on, WeCom won't appear in the integration picker.
+
+The conversation archive needs no deployment setting of its own. Notes need [artifacts](/operate-govern/artifacts#self-hosting); without them, no notes are written. The Helm chart's daemon pool doesn't reach private addresses by default. If the archive server is on a private network, add its hostname or IP to `mattermost.internalAllowedHosts`.
