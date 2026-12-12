@@ -54,7 +54,7 @@ AgentConnect Cloud 和自托管部署均支持企业微信。每个组织使用�
 
 ### 准备存档服务 [#set-up-an-archive-server]
 
-存档由一个单独的存档服务拉取和保存。它持有企业微信的存档 Secret 和消息解密私钥，持续从企业微信拉取、解密并保存消息。AgentConnect 只用访问令牌向它读取，既不保存存档 Secret，也不保存存档消息。存档服务不随 AgentConnect 提供：由你的组织运行，每个企业一个，并实现 AgentConnect 的[存档服务接口](https://github.com/agentconnect-md/agentconnect/blob/main/docs/designs/wecom-conversation-archive.md#5-the-server-contract)。它的地址需要能被 Agent 所在的 Daemon 访问：自托管 Daemon 可以使用内网地址，托管池只能访问公网地址。
+存档由一个单独的存档服务拉取和保存。它持有企业微信的存档 Secret 和消息解密私钥，持续从企业微信拉取、解密并保存消息。AgentConnect 只用访问令牌向它读取，既不保存存档 Secret，也不保存存档消息。存档服务不随 AgentConnect 提供：由你的组织运行，每个企业一个，并实现 AgentConnect 的[存档服务接口](https://github.com/agentconnect-md/agentconnect/blob/main/docs/designs/wecom-conversation-archive.md#5-the-server-contract)。如需协助部署存档服务，请发送邮件至 [contact@agentconnect.md](mailto:contact@agentconnect.md)。它的地址需要能被 Agent 所在的 Daemon 访问：自托管 Daemon 可以使用内网地址，托管池只能访问公网地址。
 
 在企业微信管理后台：
 

@@ -56,7 +56,7 @@ WeCom gives smart bots no conversation history, so the agent sees only the messa
 
 ### Set up an archive server
 
-A separate archive server pulls and keeps the archive. It holds WeCom's archive Secret and the private key that decrypts messages, and keeps pulling, decrypting, and storing messages from WeCom. AgentConnect reads from it with an access token and stores neither the archive Secret nor any archived message. AgentConnect doesn't ship an archive server: your organization runs one per WeCom organization, implementing AgentConnect's [archive server contract](https://github.com/agentconnect-md/agentconnect/blob/main/docs/designs/wecom-conversation-archive.md#5-the-server-contract). The agent's daemon must be able to reach its address. A self-hosted daemon can use a private address; the managed pool reaches public addresses only.
+A separate archive server pulls and keeps the archive. It holds WeCom's archive Secret and the private key that decrypts messages, and keeps pulling, decrypting, and storing messages from WeCom. AgentConnect reads from it with an access token and stores neither the archive Secret nor any archived message. AgentConnect doesn't ship an archive server: your organization runs one per WeCom organization, implementing AgentConnect's [archive server contract](https://github.com/agentconnect-md/agentconnect/blob/main/docs/designs/wecom-conversation-archive.md#5-the-server-contract). For help setting up an archive server, email [contact@agentconnect.md](mailto:contact@agentconnect.md). The agent's daemon must be able to reach its address. A self-hosted daemon can use a private address; the managed pool reaches public addresses only.
 
 In the WeCom admin console:
 
