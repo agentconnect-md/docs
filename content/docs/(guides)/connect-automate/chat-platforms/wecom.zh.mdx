@@ -54,7 +54,7 @@ AgentConnect Cloud 和自托管部署均支持企业微信。每个组织使用�
 
 ### 准备存档服务 [#set-up-an-archive-server]
 
-存档由一个单独的存档服务拉取和保存。它持有企业微信的存档 Secret 和消息解密私钥，持续从企业微信拉取、解密并保存消息。AgentConnect 只用访问令牌向它读取，既不保存存档 Secret，也不保存存档消息。存档服务不随 AgentConnect 提供：由你的组织运行，每个企业一个，并实现 AgentConnect 的[存档服务接口](https://github.com/agentconnect-md/agentconnect/blob/main/docs/designs/wecom-conversation-archive.md#5-the-server-contract)。如需协助部署存档服务，请发送邮件至 [contact@agentconnect.md](mailto:contact@agentconnect.md)。它的地址需要能被 Agent 所在的 Daemon 访问：自托管 Daemon 可以使用内网地址，托管池只能访问公网地址。
+存档由一个单独的存档服务拉取和保存。它持有企业微信的存档 Secret 和消息解密私钥，持续从企业微信拉取、解密并保存消息。AgentConnect 只用访问令牌向它读取，不保存存档 Secret，也不另存一份存档：Agent 读到的内容留在读取它的会话记录里，存放在 Daemon 上，到[保留期](/operate-govern/sessions#retention-and-cleanup)后随会话内容一起清理。存档服务不随 AgentConnect 提供：由你的组织运行，每个企业一个，并实现 AgentConnect 的[存档服务接口](https://github.com/agentconnect-md/agentconnect/blob/main/docs/designs/wecom-conversation-archive.md#5-the-server-contract)。如需协助部署存档服务，请发送邮件至 [contact@agentconnect.md](mailto:contact@agentconnect.md)。它的地址需要能被 Agent 所在的 Daemon 访问：自托管 Daemon 可以使用内网地址，托管池只能访问公网地址。
 
 在企业微信管理后台：
 
@@ -74,7 +74,7 @@ AgentConnect Cloud 和自托管部署均支持企业微信。每个组织使用�
 
 接入存档后纪要默认开启。一个存档会话在一段时间（默认 30 分钟）内没有新消息后，Agent 会为它写一份纪要：待办事项（谁要做什么）、当前的结论和未决问题，以及它没能读到的内容，用会话本身的语言书写。会话之后再有新消息并再次安静下来，Agent 会重写同一份纪要，之前的版本按工件的[修订版本](/operate-govern/artifacts#revisions)规则保留。纪要只覆盖接入之后有新消息的会话，不会补写更早的会话。
 
-在控制台打开**纪要**即可查看，每份纪要旁边显示原始会话。原始会话在查看时从存档服务读取，AgentConnect 不保存。纪要是[工件](/operate-govern/artifacts)，只有组织所有者能看到；所有者可以像分享其他工件一样分享纪要，组织内能看到纪要的人也能看到原始会话，公开链接则只显示纪要。纪要由 Agent 维护，不能手动编辑。
+在控制台打开**纪要**即可查看，每份纪要旁边显示原始会话。原始会话在每次查看时从存档服务读取。纪要是[工件](/operate-govern/artifacts)，只有组织所有者能看到；所有者可以像分享其他工件一样分享纪要，组织内能看到纪要的人也能看到原始会话，公开链接则只显示纪要。纪要由 Agent 维护，不能手动编辑。
 
 在**会话内容存档**中可以关闭**纪要**，或修改**多久没有新消息后写纪要**（10 分钟到 1 天）。关闭后不再写新纪要，已有的纪要保留。
 
