@@ -92,7 +92,7 @@ Errors are returned as an HTTP status before any stream begins, with a JSON body
 | `422` | The API's Decision gate declined the turn (`declined`). |
 | `429` | The organization has reached its monthly session limit (`session_limit_reached`). |
 | `502` | The agent refused the turn for another reason, named in `reason`. |
-| `503` | Agent is offline, paused, or draining. When a retry soon may succeed, the response includes a `Retry-After` header in seconds. |
+| `503` | Agent is offline, paused, or draining. When retrying soon may succeed, the response includes a `Retry-After` header in seconds. |
 
 ### What the stream carries [#what-the-stream-carries]
 
