@@ -16,7 +16,7 @@ Supported create and edit forms include a **Visibility** field:
 - **Everyone**: Every organization member can see the resource.
 - **Selected**: Only the members you pick, plus all organization Owners, can see it.
 
-An agent offers the same choice as **General access** in its [Share dialog](#sharing-an-agent): **Everyone in \<organization\>** is Everyone, and **Restricted** is Selected.
+An agent offers the same choice as **General access** in its [Share dialog](#sharing-an-agent): **Everyone in \<organization\>** corresponds to **Everyone**, and **Restricted** corresponds to **Selected**.
 
 A **Selected** list must always include at least one current organization member. Owners can view and edit the resource even when they aren't listed, and removing an Owner from the selection doesn't revoke their role-based access. A member's [role](/operate-govern/permissions-overview/members-and-roles) still determines whether they get read-only or edit access.
 
@@ -36,14 +36,14 @@ An agent's access is set in its **Share** dialog. Open the agent's **Configurati
 
 ### Can edit and Can chat
 
-Each listed person has a role, and so does **Everyone in \<organization\>**:
+Each listed person gets a role, and **Everyone in \<organization\>** shares one when general access is open to all:
 
 - **Can edit**: See the agent, talk to it, and change its configuration and sharing.
 - **Can chat**: See the agent and talk to it, without changing either.
 
 When a person is listed and the agent is also open to everyone, the higher of the two roles applies. A Viewer stays read-only whichever role they're given.
 
-**Can edit** is also what it takes to create or change a [schedule](/connect-automate/triggers-automation/schedules) or a trigger such as a [webhook](/connect-automate/triggers-automation/webhooks) that runs the agent, and to manage its [chat API](/connect-automate/agent-chat-api) and repository access.
+**Can edit** is also required to create or change a [schedule](/connect-automate/triggers-automation/schedules) or a trigger such as a [webhook](/connect-automate/triggers-automation/webhooks) that runs the agent, and to manage its [chat API](/connect-automate/agent-chat-api) and repository access.
 
 ### In chat
 
@@ -58,7 +58,7 @@ When someone without access mentions the agent or messages it directly, the agen
 
 The setting applies on every platform and bot the agent is connected to. It narrows who the agent answers, while each conversation's own trigger still decides where and when. In a conversation that's **Off**, the agent starts nothing for anyone, and a person who mentions or messages it there is told it isn't enabled in that conversation. The Playground, the agent chat API, schedules, webhooks, and calls from other agents aren't affected, and [Email](/connect-automate/triggers-automation/email) keeps its own sender setting.
 
-With **Only people with access**, approving tool calls and changing settings from chat take someone who **Can edit**, while stopping a run and answering the agent's questions take anyone with access. See [What people can do in chat](/build-your-team/agents/configure-an-agent#what-people-can-do-in-chat).
+With **Only people with access**, approving tool calls and changing settings from chat require someone who **Can edit**, while stopping a run and answering the agent's questions stay open to anyone with access. See [What people can do in chat](/build-your-team/agents/configure-an-agent#what-people-can-do-in-chat).
 
 Every daemon that runs the agent must support this option. If one is too old, the console asks you to [upgrade it](/build-your-team/daemons/upgrade-the-daemon) first.
 
