@@ -13,7 +13,7 @@ Open any agent from **Agents** to manage its integrations, runtime, workspace, a
 
 ## Configuration
 
-The Configuration tab groups **Basics**, **Runtime**, **Description**, **Access**, **Variables**, and **Secrets**. Click **Edit** to change the display name, daemon, runtime, model, effort or reasoning level, fast mode, permission mode, and execution strategy. The available runtime controls depend on what the selected daemon reports. To let a [Decision](/build-your-team/decisions#choose-a-runtime-and-model) pick the runtime and model for each new session, switch **Runtime** to **By decision**.
+The Configuration tab groups **Basics**, **Runtime**, **Description**, **Access**, **Variables**, and **Secrets**. Click **Edit** to change the display name, daemon, runtime, model, effort or reasoning level, fast mode, permission mode, and execution strategy. The available runtime controls depend on what the selected daemon reports. To let a [Decision](/build-your-team/decisions#choose-a-runtime-and-model) pick the runtime and model for each new session, switch **Runtime** to **By decision**. **Share** on the **Access** card sets who can reach the agent and who it answers in chat; see [Sharing an agent](/operate-govern/permissions-overview/team-visibility#sharing-an-agent).
 
 <Image src={imgAgentConfiguration} alt="The Configuration tab showing basics, runtime behavior, description, access, variables, and secrets" width={820} />
 
@@ -42,6 +42,7 @@ Other runtime behavior settings include:
 
 Who counts as "people" depends on whether AgentConnect can identify the sender:
 
+- **Any chat platform, when the agent's [In chat](/operate-govern/permissions-overview/team-visibility#in-chat) setting is Only people with access**: Only the agent's editors, matched by the account they linked for that platform. Stopping a run and answering the agent's questions stay open to anyone with access.
 - **Slack, with [Follow Slack access](/operate-govern/permissions-overview/session-visibility#follow-slack-access) on**: Only the agent's editors, matched by the Slack account linked under **Your profile → Sign-in methods** (see [Linked accounts](/how-to-guides/linked-accounts)). Anyone else who tries gets a private notice that only an Agent editor can act, and unlinked users see instructions to link their account. When a non-editor sends the request, an editor also receives the approval card in a direct message.
 - **Microsoft Teams, with [Require Microsoft Teams access](/connect-automate/chat-platforms/msteams#follow-teams-access) on**: Only the agent's editors, matched by their linked Microsoft account. Anyone else receives a private notice that only an Agent editor can act. When a non-editor sends the request, an editor also gets the approval card in their 1:1 chat with the bot.
 - **Other chat platforms, or Slack and Teams with that setting off**: Anyone who can talk to the agent in that conversation.

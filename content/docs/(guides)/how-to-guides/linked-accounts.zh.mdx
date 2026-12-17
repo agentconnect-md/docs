@@ -63,6 +63,8 @@ import imgSocialSignInMethods from '@/public/images/social-sign-in-methods.png'
 
 开启**遵循 Slack 访问权限**后，当 Agent 编辑者在 Slack 中响应审批或修改设置时，AgentConnect 同样通过已关联的 Slack 身份识别其编辑权限（Lark 和飞书同理）。尚未关联账号的编辑者会被拒绝操作，并收到关联指引。详情见[聊天中可以做什么](/build-your-team/agents/configure-an-agent#what-people-can-do-in-chat)。
 
+**在聊天中**设为**仅有权访问的人**的 Agent，通过你在当前聊天平台关联的账号识别你，与**会话访问权限**的设置无关。在你关联账号之前，即使你在它的名单里，Agent 也会按无权访问处理，并在回复中提示你去关联。详见[在聊天中](/operate-govern/permissions-overview/team-visibility#in-chat)。
+
 无论**会话访问权限**如何配置，关联 Slack 账号还能让 Agent 代表你跨平台操作。当你在 Slack 中让 Agent 处理另一个平台上的对话，或调用该 Agent 的另一个机器人时，AgentConnect 会通过已关联的 Slack 账号识别你的身份。反之，当你从其他入口（例如 Playground 或该 Agent 的其他机器人）查询该 Slack 工作区中的对话时，Agent 会依据你关联的 Slack 身份校验权限：公开频道要求你是正式成员，私密频道或群组私信要求你是对话成员。未关联账号时，从 Slack 发起的请求只能访问当前机器人自身的对话。在自托管部署中，已关联的 Lark 或飞书账号同样适用。详情见[在其他对话中读取和发消息](/connect-automate/integrations-overview#reading-and-posting-in-other-conversations)。
 
 ### 两项 GitHub 策略以不同方式使用该身份 [#two-github-policies-use-the-identity-differently]

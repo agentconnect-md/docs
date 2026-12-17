@@ -30,7 +30,7 @@ Each control works the same way: an organization-wide default paired with a per-
 
 | Axis | Who accesses what | Organization default | Per-resource choice |
 | --- | --- | --- | --- |
-| [Team visibility](/operate-govern/permissions-overview/team-visibility) | A person → an agent, daemon, schedule, MCP provider, or skill source | Everyone | **Everyone** or **Selected** |
+| [Team visibility](/operate-govern/permissions-overview/team-visibility) | A person → an agent, daemon, schedule, MCP provider, or skill source | Everyone | **Everyone** or **Selected**; an agent adds [roles and an **In chat** setting](/operate-govern/permissions-overview/team-visibility#sharing-an-agent) |
 | [Session visibility](/operate-govern/permissions-overview/session-visibility) | A person → one session and its transcript | **Session access** (off by default) | **Everyone** or **Private** (provider audiences are read-only) |
 | [Agent visibility](/operate-govern/permissions-overview/agent-visibility) | An agent → another agent | **Default agent visibility** (All agents by default) | Inbound and outbound agent lists |
 
@@ -74,6 +74,7 @@ Several other settings use similar terms but govern different boundaries:
 
 - An agent's **permission mode** controls what its runtime can do without asking during a run.
 - [**What people can do in chat**](/build-your-team/agents/configure-an-agent#what-people-can-do-in-chat) controls whether chat participants can answer those prompts and change runtime settings. It doesn't change the permission mode itself.
+- An agent's [**In chat**](/operate-govern/permissions-overview/team-visibility#in-chat) setting controls who it answers in a conversation: everyone there, or only people with access to the agent.
 - When an agent reads from or posts to a conversation outside the one it's replying in, access follows the person who made the request. The agent can only reach conversations that person could read or post in themselves. See [Reading and posting in other conversations](/connect-automate/integrations-overview#reading-and-posting-in-other-conversations).
 - [Sandboxing](/operate-govern/sandboxing) isolates the runtime inside a Linux OS boundary and restricts its filesystem access.
 - A workspace's **repository access** controls whether the agent gets Read only or Read & write access through the GitHub App.

@@ -13,7 +13,7 @@ import imgAgentConfiguration from '@/public/images/agent-configuration.png'
 
 ## 配置 [#configuration]
 
-配置标签页包含 **基本信息**、**Runtime**、**描述**、**访问权限**、**变量** 和 **密钥**。点击 **编辑** 可以修改显示名称、Daemon、Runtime、模型、思考深度/推理强度、快速模式、权限模式和执行策略。具体可调整的 Runtime 参数取决于所选 Daemon 上报的能力。把 **Runtime** 切换为**按决策**后，可以由[决策](/build-your-team/decisions#choose-a-runtime-and-model)为每个新会话动态选择 Runtime 和模型。
+配置标签页包含 **基本信息**、**Runtime**、**描述**、**访问权限**、**变量** 和 **密钥**。点击 **编辑** 可以修改显示名称、Daemon、Runtime、模型、思考深度/推理强度、快速模式、权限模式和执行策略。具体可调整的 Runtime 参数取决于所选 Daemon 上报的能力。把 **Runtime** 切换为**按决策**后，可以由[决策](/build-your-team/decisions#choose-a-runtime-and-model)为每个新会话动态选择 Runtime 和模型。**访问权限**卡片上的**分享**用于设置谁能访问该 Agent、它在聊天中回复谁，详见[分享 Agent](/operate-govern/permissions-overview/team-visibility#sharing-an-agent)。
 
 <Image src={imgAgentConfiguration} alt="配置标签页：基本信息、Runtime 行为、描述、访问权限、变量和密钥" width={820} />
 
@@ -42,6 +42,7 @@ import imgAgentConfiguration from '@/public/images/agent-configuration.png'
 
 “对话参与者”具体指谁，取决于 AgentConnect 能否确认对方身份：
 
+- **任意聊天平台，且 Agent 的[在聊天中](/operate-govern/permissions-overview/team-visibility#in-chat)设为“仅有权访问的人”**：仅限 Agent 的编辑者，通过其在该平台关联的账号识别。停止运行和回答 Agent 的提问仍对所有有权访问的人开放。
 - **开启了[遵循 Slack 访问权限](/operate-govern/permissions-overview/session-visibility#follow-slack-access)的 Slack**：仅限 Agent 的编辑者。AgentConnect 通过编辑者在**个人资料 → 登录方式**中关联的 Slack 账号识别身份（参见[关联账号](/how-to-guides/linked-accounts)）。其他人尝试操作时会收到私密提示，告知只有 Agent 编辑者才能操作；尚未关联 Slack 账号的用户还会看到关联指引。当发起请求的人不是编辑者时，编辑者也会在私信中收到这张审批卡片。
 - **开启了[要求 Microsoft Teams 访问权限](/connect-automate/chat-platforms/msteams#follow-teams-access)的 Microsoft Teams**：仅限 Agent 的编辑者，通过已关联的 Microsoft 账号识别。其他人尝试时会收到私密提示，告知只有 Agent 编辑者才能操作。发起人不是编辑者时，编辑者也会在自己与机器人的一对一聊天中收到审批卡片。
 - **其他聊天平台，或未开启上述设置的 Slack 和 Teams**：在该对话中能与 Agent 对话的所有人。

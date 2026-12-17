@@ -30,7 +30,7 @@ flowchart LR
 
 | 维度 | 控制范围 | 组织默认值 | 单资源配置 |
 | --- | --- | --- | --- |
-| [团队可见范围](/operate-govern/permissions-overview/team-visibility) | 人 → Agent、Daemon、定时任务、MCP 提供方或技能来源 | 所有人 | **所有人**或**指定成员** |
+| [团队可见范围](/operate-govern/permissions-overview/team-visibility) | 人 → Agent、Daemon、定时任务、MCP 提供方或技能来源 | 所有人 | **所有人**或**指定成员**；Agent 另有[角色和**在聊天中**设置](/operate-govern/permissions-overview/team-visibility#sharing-an-agent) |
 | [会话可见范围](/operate-govern/permissions-overview/session-visibility) | 人 → 单个会话及其会话记录 | **会话访问权限**（默认关闭） | **所有人**或**私密**（平台同步的权限为只读） |
 | [Agent 可见范围](/operate-govern/permissions-overview/agent-visibility) | Agent → 另一个 Agent | **默认 Agent 可见性**（默认为所有 Agent） | 入站和出站 Agent 列表 |
 
@@ -74,6 +74,7 @@ flowchart LR
 
 - Agent 的**权限模式**控制其 Runtime 在执行过程中无需询问就能执行哪些操作。
 - Agent 的[**聊天中可以做什么**](/build-your-team/agents/configure-an-agent#what-people-can-do-in-chat)控制对话中的人是否可以响应这些审批请求或修改 Runtime 设置，不会改变权限模式本身。
+- Agent 的[**在聊天中**](/operate-govern/permissions-overview/team-visibility#in-chat)设置控制它在对话里回复谁：对话中的所有人，或仅对该 Agent 有访问权限的人。
 - Agent 在当前回复的对话之外读取消息或发送消息时，权限跟随提问者：只能访问提问者本人有权读取或发言的对话。详见[在其他对话中读取和发消息](/connect-automate/integrations-overview#reading-and-posting-in-other-conversations)。
 - [沙箱隔离](/operate-govern/sandboxing)将 Runtime 隔离在 Linux 操作系统边界内，并限制其文件系统访问。
 - 工作区的**仓库访问权限**控制 Agent 通过 GitHub App 获得的是只读权限还是读写权限。
