@@ -56,7 +56,7 @@ AgentConnect 通过成员在**个人资料 → 登录方式**中关联的账号�
 
 无权访问的人 @ Agent 或给它发私信时，Agent 会回复对方没有访问权限，不会开始处理。在 Slack、Google Chat 和 Mattermost 上，这条回复只有对方本人能看到；其他平台则发在对话里。对方的消息仍留在对话中，Agent 之后处理别的消息时可能把它当作历史读到。
 
-这项设置对 Agent 连接的所有平台和机器人生效。它只收窄回复的对象，在哪些对话里、什么时候回复，仍由各对话自己的触发方式决定：**关闭**的对话不会有回复。Playground、Agent 对话 API、定时任务、Webhook 和其他 Agent 的调用不受影响，[Email](/connect-automate/triggers-automation/email) 沿用自己的发件人设置。
+这项设置对 Agent 连接的所有平台和机器人生效。它只收窄回复的对象，在哪些对话里、什么时候回复，仍由各对话自己的触发方式决定。在**关闭**的对话里，Agent 不会开始处理任何人的消息；有人 @ 它或给它发私信时，会收到一条提示，说明 Agent 没有在该对话中启用。Playground、Agent 对话 API、定时任务、Webhook 和其他 Agent 的调用不受影响，[Email](/connect-automate/triggers-automation/email) 沿用自己的发件人设置。
 
 选择**仅有权访问的人**后，在聊天中批准工具调用和修改设置需要**可编辑**的人来做，停止运行和回答 Agent 的提问则对所有有权访问的人开放。见[聊天中可以做什么](/build-your-team/agents/configure-an-agent#what-people-can-do-in-chat)。
 
