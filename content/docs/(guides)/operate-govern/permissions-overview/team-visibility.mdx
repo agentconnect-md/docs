@@ -5,21 +5,62 @@ description: "Choose which people can discover and use an agent, daemon, schedul
 ---
 
 import imgTeamVisibilityOwnerAccess from '@/public/images/team-visibility-owner-access.png'
+import imgAgentShareDialog from '@/public/images/agent-share-dialog.png'
 
 Team visibility controls which **people** can access a resource. It's separate from [Agent visibility](/operate-govern/permissions-overview/agent-visibility), which controls which **agents** can call each other. New resources are visible to the whole organization by default. Switching to **Selected** limits access for Collaborators and Viewers while keeping the resource accessible to organization Owners.
 
 ## Setting visibility
 
-Supported create and edit forms include a **Visibility** or **Team visibility** field:
+Supported create and edit forms include a **Visibility** field:
 
 - **Everyone**: Every organization member can see the resource.
 - **Selected**: Only the members you pick, plus all organization Owners, can see it.
+
+An agent offers the same choice as **General access** in its [Share dialog](#sharing-an-agent): **Everyone in \<organization\>** is Everyone, and **Restricted** is Selected.
 
 A **Selected** list must always include at least one current organization member. Owners can view and edit the resource even when they aren't listed, and removing an Owner from the selection doesn't revoke their role-based access. A member's [role](/operate-govern/permissions-overview/members-and-roles) still determines whether they get read-only or edit access.
 
 Anyone who can edit a resource can also change its visibility. A selected Collaborator can share it with more people, while a selected Viewer remains read-only.
 
 <Image src={imgTeamVisibilityOwnerAccess} alt="A schedule's Selected visibility includes selected members and organization owners" width={900} />
+
+## Sharing an agent
+
+An agent's access is set in its **Share** dialog. Open the agent's **Configuration** tab and click **Share** on the **Access** card. The same fields appear under **Access** when you add or edit an agent.
+
+<Image src={imgAgentShareDialog} alt="An agent's Share dialog listing organization owners, one member who can edit and one who can chat, with General access set to Restricted and In chat set to Only people with access" width={520} />
+
+- **People with access**: Organization owners always have access. Use **Add people** to list other members, each with a role.
+- **General access**: **Restricted** limits the agent to the people listed. **Everyone in \<organization\>** opens it to every member, with one role for all of them.
+- **In chat**: Who the agent answers in the conversations it's added to. See [In chat](#in-chat).
+
+### Can edit and Can chat
+
+Each listed person has a role, and so does **Everyone in \<organization\>**:
+
+- **Can edit**: See the agent, talk to it, and change its configuration and sharing.
+- **Can chat**: See the agent and talk to it, without changing either.
+
+When a person is listed and the agent is also open to everyone, the higher of the two roles applies. A Viewer stays read-only whichever role they're given.
+
+**Can edit** is also what it takes to create or change a [schedule](/connect-automate/triggers-automation/schedules) or a trigger such as a [webhook](/connect-automate/triggers-automation/webhooks) that runs the agent, and to manage its [chat API](/connect-automate/agent-chat-api) and repository access.
+
+### In chat
+
+**In chat** sets who the agent answers in a channel, group chat, or direct message:
+
+- **Everyone in the conversation**: The default. Once a conversation is turned on, the agent answers anyone in it, guests included.
+- **Only people with access**: The agent answers only people who have access to it, in either role. With **Restricted** that is the people you listed and organization Owners; with **Everyone in \<organization\>** it is every member, but not guests or people outside the organization.
+
+AgentConnect recognizes a person in chat by the account they linked under **Your profile → Sign-in methods** (see [Linked accounts](/how-to-guides/linked-accounts)). Anyone it can't match to a member with access is treated as having no access. That includes members who haven't linked an account for that platform, bots that aren't AgentConnect agents, and everyone on a platform that has no sign-in method to link, such as Linear.
+
+When someone without access mentions the agent or messages it directly, the agent replies that they don't have access and starts nothing. Slack, Google Chat, and Mattermost show that reply only to them; other platforms post it in the conversation. Their message stays in the conversation, so a later run can read it as history.
+
+The setting applies on every platform and bot the agent is connected to. It narrows who the agent answers, while each conversation's own trigger still decides where and when. In a conversation that's **Off**, the agent starts nothing for anyone, and a person who mentions or messages it there is told it isn't enabled in that conversation. The Playground, the agent chat API, schedules, webhooks, and calls from other agents aren't affected, and [Email](/connect-automate/triggers-automation/email) keeps its own sender setting.
+
+With **Only people with access**, approving tool calls and changing settings from chat take someone who **Can edit**, while stopping a run and answering the agent's questions take anyone with access. See [What people can do in chat](/build-your-team/agents/configure-an-agent#what-people-can-do-in-chat).
+
+Every daemon that runs the agent must support this option. If one is too old, the console asks you to [upgrade it](/build-your-team/daemons/upgrade-the-daemon) first.
 
 ## When a member leaves
 
@@ -49,9 +90,9 @@ For unselected Collaborators and Viewers, a restricted agent disappears from age
 
 Restricting an agent doesn't hide its sessions. Anyone who passes a session's access check can still read its metadata, transcript, tool details, relationships, and live updates. The console may display the agent's name as a plain label or filter, without linking to it. That text grants no access to the agent itself.
 
-Chat integrations on a restricted agent are also gated by conversation. Newly discovered channels and direct messages start **Off**. An editor must turn on each conversation from the agent's integration card before the agent responds there. Enabling a channel trusts its current and future members; it isn't a per-person allowlist.
+Chat integrations on a restricted agent are also gated by conversation. Newly discovered channels and direct messages start **Off**. An editor must turn on each conversation from the agent's integration card before the agent responds there. Enabling a channel trusts its current and future members; it isn't a per-person allowlist. To have the agent answer only specific people there, set [In chat](#in-chat) to **Only people with access**.
 
-When you switch an agent from **Everyone** to **Selected**, existing channels keep their configured triggers, while known direct messages switch to **Off**. Review the integration card after tightening visibility.
+When you switch an agent's **General access** to **Restricted**, existing channels keep their configured triggers, while known direct messages switch to **Off**. Review the integration card after tightening visibility.
 
 ## What team visibility does not control
 
