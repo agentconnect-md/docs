@@ -45,7 +45,7 @@ import imgAgentConfiguration from '@/public/images/agent-configuration.png'
 - **任意聊天平台，且 Agent 的[在聊天中](/operate-govern/permissions-overview/team-visibility#in-chat)设为“仅有权访问的人”**：仅限 Agent 的编辑者，通过其在该平台关联的账号识别。停止运行和回答 Agent 的提问仍对所有有权访问的人开放。
 - **开启了[遵循 Slack 访问权限](/operate-govern/permissions-overview/session-visibility#follow-slack-access)的 Slack**：仅限 Agent 的编辑者。AgentConnect 通过编辑者在**个人资料 → 登录方式**中关联的 Slack 账号识别身份（参见[关联账号](/how-to-guides/linked-accounts)）。其他人尝试操作时会收到私密提示，告知只有 Agent 编辑者才能操作；尚未关联 Slack 账号的用户还会看到关联指引。当发起请求的人不是编辑者时，编辑者也会在私信中收到这张审批卡片。
 - **开启了[要求 Microsoft Teams 访问权限](/connect-automate/chat-platforms/msteams#follow-teams-access)的 Microsoft Teams**：仅限 Agent 的编辑者，通过已关联的 Microsoft 账号识别。其他人尝试时会收到私密提示，告知只有 Agent 编辑者才能操作。发起人不是编辑者时，编辑者也会在自己与机器人的一对一聊天中收到审批卡片。
-- **其他聊天平台，或未开启上述设置的 Slack 和 Teams**：在该对话中能与 Agent 对话的所有人。
+- **在聊天中设为“对话中的所有人”的其他聊天平台，或未开启上述设置的 Slack 和 Teams**：在该对话中能与 Agent 对话的所有人。
 - **Playground 和 [Agent 对话 API](/connect-automate/agent-chat-api)**：Agent 的编辑者；在第二、三级下还包括对话的所有者，即使其对该 Agent 只有查看权限。通过对话 API 创建的对话归属于对应密钥的所有者。
 
 以下规则在所有级别下都适用：
