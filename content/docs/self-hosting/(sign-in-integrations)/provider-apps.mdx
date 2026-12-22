@@ -97,6 +97,19 @@ Forgejo (including Codeberg) works with the same setup and needs no extra config
 
 If an instance is downgraded below the minimum version after repositories are already set up, existing sessions and credentials keep working, and only new setups and token replacements are blocked.
 
+### Archive downloads for private skill sources
+
+To install skills from a [private Gitea repository](/build-your-team/tools-and-skills#private-gitea-repositories), a daemon may download the repository as an archive. If your instance keeps archives in object storage with `SERVE_DIRECT` enabled, Gitea redirects that download to the storage address. The daemon refuses the redirect, and the skills aren't installed.
+
+Turn it off for archives in `app.ini`, then restart Gitea:
+
+```ini
+[repo-archive]
+SERVE_DIRECT = false
+```
+
+Instances that store archives on local disk aren't affected.
+
 ### Let Gitea reach the webhook endpoint
 
 Gitea blocks webhook deliveries to loopback and private addresses by default via `ALLOWED_HOST_LIST` under `[webhook]` in `app.ini` (inherited from `[security]`). This check happens at **delivery** time, not at creation time, so the webhook installs without error and then receives no events.

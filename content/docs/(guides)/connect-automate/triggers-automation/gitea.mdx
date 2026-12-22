@@ -51,7 +51,7 @@ Once Gitea is connected, a repository is added to the organization the first tim
 
 The managed webhook is installed separately when you add the first enabled trigger for that repository. Right after the trigger is saved, AgentConnect installs the webhook for the trigger's events, sends a test delivery, and clears the row's warning once the relay receives it. A repository used only as a workspace or additional repository doesn't need a webhook and won't show webhook status until a trigger requires one.
 
-You can also click **Add repository** on the Gitea card to register a repository before first use. This is optional and doesn't install a webhook until an enabled trigger is created.
+You can also click **Add repository** on the Gitea card to register a repository before first use. This doesn't install a webhook until an enabled trigger is created. It's optional for triggers, workspaces, and additional repositories, but a private repository must be listed on this card before you can import it as a [skill source](/build-your-team/tools-and-skills#private-gitea-repositories).
 
 Multiple agents can share a repository and its single webhook. The webhook subscribes to the union of all events watched by those agents and narrows automatically as triggers or agents are removed. Deleting the last trigger leaves the repository listed on the card without a webhook until you **Remove** it manually.
 
@@ -67,7 +67,7 @@ Each repository row shows its current state and actions:
 
 - **Repair**: Re-runs provisioning. Use this if someone manually deleted the webhook, or after fixing the issue described in the row's status message.
 - **Rotate the webhook signing secret**: Installs a replacement webhook and retires the old one once Gitea delivers an event signed with the new secret.
-- **Remove**: Deletes the managed webhook on Gitea and stops agents from responding there, without touching the repository's code or history. If any trigger, workspace, or additional repository still references the repository, removal is blocked and lists the remaining references so you can remove them first.
+- **Remove**: Deletes the managed webhook on Gitea and stops agents from responding there, without touching the repository's code or history. If any trigger, workspace, additional repository, or skill source still references the repository, removal is blocked and lists the remaining references so you can remove them first.
 
 If the test delivery never arrives, the repository stays **ready** with a warning about Gitea's outbound webhook allowlist, surfacing blocked delivery addresses during setup instead of after a missed pull request. For self-hosted instances, see [Gitea on AgentConnect OSS](/self-hosting/provider-apps#gitea).
 
