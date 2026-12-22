@@ -6,6 +6,8 @@ import { i18n } from './i18n'
 import { iconsPlugin } from './icons'
 import { openapi } from './openapi'
 
+// This module bundles all the content. Route handlers import() it to share one copy: a static import adds a copy per route, and Cloudflare caps the Worker's size.
+
 // URLs are Fumadocs' defaults, a page's path under content/docs, at the site root.
 const docs = defineDocs({
   dir: 'content/docs',
