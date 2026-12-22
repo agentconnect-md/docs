@@ -97,6 +97,19 @@ Forgejo（包括 Codeberg）无需额外配置即可直接使用：它的 API、
 
 如果实例在仓库配置完成后被降级到最低版本以下，既有会话和凭证仍会继续工作，仅阻止新的配置和令牌替换。
 
+### 私有技能来源的归档下载 [#archive-downloads-for-private-skill-sources]
+
+从[私有 Gitea 仓库](/build-your-team/tools-and-skills#private-gitea-repositories)安装技能时，Daemon 可能会以归档文件的形式下载仓库。如果实例将归档存放在对象存储中并启用了 `SERVE_DIRECT`，Gitea 会把下载重定向到存储地址。Daemon 会拒绝这个重定向，技能也就无法安装。
+
+请在 `app.ini` 中为归档关闭该选项，然后重启 Gitea：
+
+```ini
+[repo-archive]
+SERVE_DIRECT = false
+```
+
+归档存放在本地磁盘的实例不受影响。
+
 ### 让 Gitea 能访问 Webhook 端点 [#let-gitea-reach-the-webhook-endpoint]
 
 Gitea 默认通过 `app.ini` 中 `[webhook]` 下的 `ALLOWED_HOST_LIST`（继承自 `[security]`）拦截发往回环地址和私有地址的 Webhook。拦截发生在**投递**阶段，而非创建阶段，因此 Webhook 会正常创建成功，但随后收不到任何事件。

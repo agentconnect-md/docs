@@ -62,7 +62,7 @@ The Skills library holds two source types with different lifecycles:
 
 | Source type | How it gets there | Lifecycle |
 | --- | --- | --- |
-| **Git skill source** | Search skills.sh or import a GitHub repository | Editable; updates reinstall enabled sources |
+| **Git skill source** | Search skills.sh, or import a repository from GitHub or a Git URL | Editable; updates reinstall enabled sources |
 | **Managed skill** | An Owner accepts a suggestion | Immutable revisions; archive or restore |
 
 Managed skills and Git sources share one library while staying clearly labeled. Adding a skill to the library doesn't enable it for any agent automatically.
@@ -86,7 +86,38 @@ Each result registers only that skill from its `owner/repo` source as a regular 
 3. Optionally configure a display name, branch/tag/commit **Ref**, **Subdir**, or specific **Skills** to include. Leave **Skills** blank to import every discovered skill.
 4. Set its team visibility and click **Import**.
 
-Both registry installation and direct GitHub import support only public skill repositories today. If you set **Subdir**, also provide a **Ref** unless AgentConnect can resolve the default branch through your organization's GitHub App.
+Registry installation supports only public repositories. GitHub import also supports private repositories when your organization's GitHub App is installed on them. If you set **Subdir**, also provide a **Ref** unless AgentConnect can resolve the default branch through your organization's GitHub App.
+
+### Import from a Git URL
+
+Use this for repositories on GitLab, Gitea, or any other HTTPS Git host:
+
+1. Open **Tools & Skills → Skills library** and click **Add → Import from a Git URL**.
+2. Enter the repository's `https://` URL, without a username or token. Set **Ref** and **Subdir** if you need them.
+3. Click **Check repository** and select the skills to include. Leave all of them unchecked to install every skill.
+4. Set a name and team visibility, then click **Import**.
+
+Whether a private repository works depends on where it is hosted:
+
+| Host | Public repositories | Private repositories |
+| --- | --- | --- |
+| The GitLab instance your deployment uses | Yes | Yes, after the project is added to your organization |
+| The Gitea instance your deployment uses | Yes | Yes, after the repository is added to your organization |
+| Any other HTTPS host | Yes, **trusted by URL** | No |
+
+AgentConnect can't preview a **trusted by URL** repository. The daemon installs it directly from the address, so list specific skills by hand if you don't want all of them, and set a **Ref** whenever you set a **Subdir**.
+
+#### Private Gitea repositories
+
+1. Give your organization's Gitea bot [Admin on the repository](/connect-automate/triggers-automation/gitea#give-the-bot-admin-on-each-repository).
+2. On the **Integrations** page, click **Add repository** on the Gitea card and add it. Importing a skill source doesn't add the repository for you.
+3. Import its URL as described above.
+
+Enabling the source for an agent lets AgentConnect read the repository to install its skills. It doesn't give the agent itself access: the agent can't clone or push to the repository unless you also make it the agent's workspace or an additional repository. The agent can still read the content of every skill you enable for it.
+
+The repository can't be removed from your organization while a skill source uses it. Delete the skill source first.
+
+### Versions and removal
 
 AgentConnect installs enabled skills onto the agent's daemon. Pin a tag or commit if you need identical skill versions across daemons. Before deleting a source, turn it off on every agent that uses it.
 
