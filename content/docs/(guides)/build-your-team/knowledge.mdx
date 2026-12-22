@@ -1,12 +1,12 @@
 ---
 title: "Knowledge"
 icon: BookOpen
-description: "Publish reviewed team knowledge in AgentConnect. Manage runbooks and product context, review agent suggestions, and connect external memory services for your team."
+description: "Publish reviewed team knowledge in AgentConnect. Manage runbooks and product context, and review agent suggestions."
 ---
 
 import imgKnowledge from '@/public/images/knowledge.png'
 
-Knowledge gives your agents a reviewed, shared reference library without copying the whole collection into every prompt. Use it for durable runbooks, architecture decisions, product facts, and team practices. The same page includes a separate card for organization-wide external memory connections, while each agent still picks its own [memory backend and policy](/build-your-team/agents/configure-an-agent#memory).
+Knowledge gives your agents a reviewed, shared reference library without copying the whole collection into every prompt. Use it for durable runbooks, architecture decisions, product facts, and team practices. Each agent still picks its own [memory backend](/build-your-team/agents/configure-an-agent#memory).
 
 <Image src={imgKnowledge} alt="Publish reviewed organization knowledge" width={680} />
 
@@ -15,9 +15,7 @@ Open **Knowledge** in the console. The **Handbook** at the top holds About, Chan
 - **Library**: Published, versioned Markdown entries that agents can search.
 - **Suggestions**: Where organization Owners review Knowledge and managed-skill candidates proposed by Dreaming.
 
-Below the tabs, the **External memory** card lists approved memory services and account connections available to agents.
-
-All organization members can read published Knowledge and view connection metadata. Only Owners can publish or revise entries, archive or restore them, review suggestions, and manage external memory connections.
+All organization members can read published Knowledge. Only Owners can publish or revise entries, archive or restore them, and review suggestions.
 
 ## Publish Knowledge
 
@@ -38,14 +36,6 @@ Editing an entry creates a new immutable revision instead of overwriting history
 If the source daemon is offline, a suggestion stays listed while its contents are temporarily unavailable. Once accepted, the entry or managed skill becomes available across the organization.
 
 Accepted Knowledge entries appear in the Knowledge library. Accepted managed skills appear under **Tools & Skills → Skills library**, and still need to be [enabled explicitly for each agent](/build-your-team/tools-and-skills#enable-tools-and-skills-for-an-agent).
-
-## Manage external memory connections
-
-Open **Knowledge → External memory** to register and manage approved memory services for your organization. An Owner selects a reviewed plugin installation, enters the required credentials and settings, and creates the connection. Secret values are write-only once saved.
-
-Creating a connection doesn't change any agent automatically. To use it, open an agent's **Memory** tab, switch to **External**, pick the connection, and configure its recall and capture policies. The connection provides the trusted service and credentials; the agent binding sets the agent-scoped identity and policy.
-
-See [the guide to using Mem0 OSS as external memory](/how-to-guides/external-memory) for a full deployment, connection, binding, and recall walkthrough.
 
 ## How agents use Knowledge
 

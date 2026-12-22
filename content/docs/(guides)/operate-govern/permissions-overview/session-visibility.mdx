@@ -90,7 +90,7 @@ Collaborators and Viewers see attribution only for Agents and Sessions they can 
 
 ## Memory caveat
 
-With AgentConnect-managed memory or supported external memory, switching an Everyone session to Private stops future shared-memory capture once the daemon applies the change. Anything already captured while the session was visible to Everyone remains stored.
+With AgentConnect-managed memory, switching an Everyone session to Private stops future shared-memory capture once the daemon applies the change. Anything already captured while the session was visible to Everyone remains stored.
 
 Provider visibility alone doesn't stop a session from capturing or recalling shared memory, and a Private session can still recall existing agent-scoped memory. Runtime-native memory has no per-session AgentConnect gate, so a private transcript can still influence what that runtime recalls later.
 

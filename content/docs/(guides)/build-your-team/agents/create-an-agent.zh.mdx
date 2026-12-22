@@ -34,7 +34,7 @@ import imgAddAgent from '@/public/images/add-agent.png'
 - **快速模式**：**开 / 关**。在 Runtime 支持时开启更快的输出模式。
 - **权限模式**：控制 Runtime 在无需人工确认的情况下可以执行哪些操作。可用模式（包括 **自动**）由 Runtime 定义，不同工具和版本会有所差异。请以选择器里的说明为准；接入共享频道的 Agent 建议先选保守模式，之后可按 Agent 或按 Playground（控制台中显示为“试用”）会话随时调整。
 - **执行策略**：决定 Agent 会话的隔离边界。选择器会列出当前运行位置支持的策略：单个 Daemon 自身提供的策略，或 Daemon 组中至少有一个可用成员支持的策略。可选项包括 **主机**（无隔离）、**沙箱**（SRT 进程沙箱）和 **虚拟机**（microsandbox 虚拟机）。当前环境不支持的策略仍会保留在列表中，但呈禁用状态并标记为 **不可用**，将鼠标悬停其上即可查看原因。新 Agent 在支持 `host` 时默认使用 `host`，否则使用第一个可用的沙箱。AgentConnect Cloud 不显示此选择器，因为每个会话本来就运行在独立 Pod 中。这层隔离边界与 Runtime 自身的权限模式相互独立。详见[沙箱隔离](/operate-govern/sandboxing#pick-an-execution-strategy)。
-- **记忆**：可选 **托管**（由 AgentConnect 管理的目录）、**原生**（Runtime 自身的独立记忆）、**外部**（已配置的外部提供方，例如 Mem0）或 **关闭**。配置方式参见[使用 Mem0 OSS 作为外部记忆](/how-to-guides/external-memory)。
+- **记忆**：可选 **托管**（由 AgentConnect 管理的目录）、**原生**（Runtime 自身的独立记忆）或 **关闭**。
 
 模型选择器旁边的**聊天中可以做什么**用于决定对话参与者是否能批准工具调用或修改这些设置。新 Agent 默认为**对话并批准工具调用**。详见[聊天中可以做什么](/build-your-team/agents/configure-an-agent#what-people-can-do-in-chat)。
 
