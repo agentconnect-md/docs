@@ -63,7 +63,7 @@ them. Another installation's channel sets the same two names.
 
 ## Local preview
 
-Requires Node 24.12+ and pnpm 11. Copy `.env.example` to `.env.local` and fill in the test
+Requires Node 24.12+ and pnpm 12. Copy `.env.example` to `.env.local` and fill in the test
 environment's origins.
 
 ```bash
