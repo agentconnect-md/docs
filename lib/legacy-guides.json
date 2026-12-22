@@ -19,7 +19,7 @@
   "decisions": "/build-your-team/decisions",
   "deploy": "/self-hosting/kubernetes/deploy",
   "discord": "/connect-automate/chat-platforms/discord",
-  "external-memory": "/how-to-guides/external-memory",
+  "external-memory": "/build-your-team/agents/configure-an-agent",
   "fast-and-deep-pr-reviews": "/how-to-guides/fast-and-deep-pr-reviews",
   "get-started": "/getting-started/quickstart",
   "getting-started": "/getting-started",

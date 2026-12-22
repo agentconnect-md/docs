@@ -90,9 +90,9 @@ See [Multi-agent work modes](/build-your-team/agents/multi-agent-work-modes) for
 
 ## Memory
 
-The **Memory** tab shows the agent's persistent memory and is where you switch its backend between **Managed**, **Native**, **External**, and **Off**. Managed memory is editable as files, whereas an external backend exposes records based on the provider's capabilities. Switching backends doesn't migrate existing memory; the previous store remains in place without being loaded. Organization Owners must register external services under **Knowledge → External memory** before an agent can use them.
+The **Memory** tab shows the agent's persistent memory and is where you switch its backend between **Managed**, **Native**, and **Off**. Managed memory is editable as files. Switching backends doesn't migrate existing memory; the previous store remains in place without being loaded.
 
-For a full walkthrough of external memory, including recall and capture policies and a self-hosted Mem0 example, see [the guide to using Mem0 OSS as external memory](/how-to-guides/external-memory).
+To use a separate memory service, [register it as an MCP server](/build-your-team/tools-and-skills#connectors--mcp-servers) and enable it on the agent. The agent calls its tools like any other; say in the agent's instructions when to search it and what to save.
 
 ### Dreaming
 

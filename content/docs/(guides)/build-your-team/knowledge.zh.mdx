@@ -1,12 +1,12 @@
 ---
 title: "知识库"
 icon: BookOpen
-description: "在 AgentConnect 中发布经过审核的团队知识，维护运维手册、产品事实和架构决策，审阅 Agent 提交的知识与技能建议，并管理团队的外部记忆连接。"
+description: "在 AgentConnect 中发布经过审核的团队知识，维护运维手册、产品事实和架构决策，并审阅 Agent 提交的知识与技能建议。"
 ---
 
 import imgKnowledge from '@/public/images/knowledge.png'
 
-知识库为 Agent 团队提供经过审核的共享参考资料，不必把所有文档都塞进每次会话的提示词里。适合存放长期有效的运维手册、架构决策、产品说明和团队规范。同一页面还提供一张单独的卡片，用于管理组织级的外部记忆连接；每个 Agent 仍各自选择[记忆后端和策略](/build-your-team/agents/configure-an-agent#memory)。
+知识库为 Agent 团队提供经过审核的共享参考资料，不必把所有文档都塞进每次会话的提示词里。适合存放长期有效的运维手册、架构决策、产品说明和团队规范。每个 Agent 仍各自选择[记忆后端](/build-your-team/agents/configure-an-agent#memory)。
 
 <Image src={imgKnowledge} alt="发布经过评审的组织知识" width={680} />
 
@@ -15,9 +15,7 @@ import imgKnowledge from '@/public/images/knowledge.png'
 - **知识库**：已发布、带版本历史的 Markdown 条目，供 Agent 按需检索。
 - **建议**：组织所有者审阅由 Dreaming 提议的知识库条目和托管技能候选项的地方。
 
-标签页下方是**外部记忆**卡片，列出已批准供 Agent 使用的记忆服务和账号连接。
-
-所有组织成员都能阅读已发布的知识库条目并查看外部记忆连接的元数据。只有组织所有者可以发布、修订、归档或恢复条目，审阅建议，以及管理外部记忆连接。
+所有组织成员都能阅读已发布的知识库条目。只有组织所有者可以发布、修订、归档或恢复条目，以及审阅建议。
 
 ## 发布知识 [#publish-knowledge]
 
@@ -38,14 +36,6 @@ import imgKnowledge from '@/public/images/knowledge.png'
 如果来源 Daemon 离线，建议仍会留在列表中，只是正文内容暂时不可查看。提案一旦接受，对应的知识库条目或托管技能就会在组织内生效。
 
 已接受的知识库条目会出现在知识库列表中。已接受的托管技能会进入**工具与技能 → 技能库**，但仍需[为每个 Agent 手动启用](/build-your-team/tools-and-skills#enable-tools-and-skills-for-an-agent)。
-
-## 管理外部记忆连接 [#manage-external-memory-connections]
-
-打开**知识库 → 外部记忆**，为组织注册并管理经过批准的记忆服务。组织所有者选择审核通过的插件安装项，填入所需凭证和配置后创建连接。密钥保存后为只写状态，不可再读取。
-
-创建连接不会自动修改任何 Agent 的配置。要使用该连接，请打开目标 Agent 的**记忆**标签页，切换到**外部**，选中对应连接并设置召回和捕获策略。连接负责提供可信的服务端和凭证，Agent 绑定则决定该 Agent 作用域下的身份与读写策略。
-
-完整的部署、连接、绑定与召回验证流程，参见[使用 Mem0 OSS 作为外部记忆](/how-to-guides/external-memory)。
 
 ## Agent 如何使用知识库 [#how-agents-use-knowledge]
 
