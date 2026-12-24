@@ -1,18 +1,18 @@
 ---
-title: "Playground"
-icon: FlaskConical
+title: "在控制台里对话"
+icon: MessageSquareText
 description: "无需连接频道，即可在浏览器中与一个或多个 Agent 开始私密对话。"
 ---
 
-import imgPlayground from '@/public/images/playground.png'
+import imgChat from '@/public/images/chat.png'
 
-Playground（控制台中显示为“试用”）是浏览器里的私密对话入口，直接连接运行在你 Daemon 上的 Agent。在 Agent 页面中点击即可开启单 Agent 会话，也可以在首页输入框里一次选择多个 Agent 共同对话。
+你可以在浏览器里与运行在自己 Daemon 上的 Agent 私密对话。在 Agent 页面点击**对话**，即可与这个 Agent 单独对话；也可以在首页输入框里一次选择多个 Agent 共同对话。
 
-<Image src={imgPlayground} alt="首页输入框中选择了多个 Agent，用于同一个 Playground 对话" width={780} />
+<Image src={imgChat} alt="首页输入框中选择了多个 Agent，用于同一个对话" width={780} />
 
 ## 你会得到什么 [#what-you-get]
 
-Playground 会在 Agent 所在的 Daemon 上创建真实会话，复用与频道对话一致的 Runtime、工作区和工具，输出同样会实时写入[会话记录](/operate-govern/sessions)。
+对话会在 Agent 所在的 Daemon 上创建真实会话，复用与频道对话一致的 Runtime、工作区和工具，输出同样会实时写入[会话记录](/operate-govern/sessions)。
 
 你可以随时中断正在运行的轮次。当 Agent 的[**聊天中可以做什么**](/build-your-team/agents/configure-an-agent#what-people-can-do-in-chat)设为**对话、批准并修改设置**时，还可以在不改动已保存配置的前提下，为下一轮临时切换受支持的 Runtime 参数。需要人工确认的工具调用会显示在输入框上方的待处理栏中。Agent 的编辑者在任何级别下都可以审批；在**对话并批准工具调用**及以上级别，对话所有者本人也可以审批，即使你对该 Agent 只有查看权限。
 
@@ -20,11 +20,11 @@ Playground 会在 Agent 所在的 Daemon 上创建真实会话，复用与频道
 
 ## 你与 Agent 的专属对话 [#your-own-conversation-with-an-agent]
 
-当 Agent 的 Daemon 运行在[自动模式](/connect-automate/integrations-overview#session-mode)时，点击 Agent 页的**试用**按钮，或从首页输入框向单个 Agent 发消息，都会进入你与该 Agent 的专属对话。这个对话仅对你可见，且每次打开都会回到同一条上下文。协调会话负责响应每条消息：简单问题直接答复，需要实际执行的事项会拆成独立任务。每个任务都有自己的会话页面，对话中会提供直达链接，你可以在对应页面继续追问。如果你需要普通的 Playground 会话（例如完成下面的配置操作），请点击会话面板里的**新建会话**。
+当 Agent 的 Daemon 运行在[自动模式](/connect-automate/integrations-overview#session-mode)时，点击 Agent 页的**对话**按钮，或从首页输入框向单个 Agent 发消息，都会进入你与该 Agent 的专属对话。这个对话仅对你可见，且每次打开都会回到同一条上下文。协调会话负责响应每条消息：简单问题直接答复，需要实际执行的事项会拆成独立任务。每个任务都有自己的会话页面，对话中会提供直达链接，你可以在对应页面继续追问。如果你想另开一个对话（例如完成下面的配置操作），请点击会话面板里的**新建会话**。
 
 ## 在对话中配置 AgentConnect [#configure-agentconnect-from-a-conversation]
 
-在单 Agent 的 Playground 对话中，Agent 可以读取当前配置，并调用与 [MCP 连接器](/connect-automate/mcp-connector)相同的工具帮你执行修改。它会以你的身份操作，遵循你的角色和[可见范围](/operate-govern/permissions-overview)。每次写操作都会先在输入框上方生成审批卡片并展示完整参数，只有点击 **Approve and run** 后才会执行，随后 Agent 拿到结果继续处理。
+在只有一个 Agent 的对话中，Agent 可以读取当前配置，并调用与 [MCP 连接器](/connect-automate/mcp-connector)相同的工具帮你执行修改。它会以你的身份操作，遵循你的角色和[可见范围](/operate-govern/permissions-overview)。每次写操作都会先在输入框上方生成审批卡片并展示完整参数，只有点击 **Approve and run** 后才会执行，随后 Agent 拿到结果继续处理。
 
 做平台配置时，推荐直接使用内置的 **AgentConnect** Agent，它自带平台说明和创建 Agent 的技能。任意 Agent 也可以用这种方式修改自身的配置和工作区，但不能删除自己。
 
@@ -42,7 +42,7 @@ Agent 不会在对话中索要任何凭证。遇到创建 Agent、连接集成�
 
 ## 与多个 Agent 协作 [#work-with-several-agents]
 
-你可以在首页输入框发第一条消息前选择多个 Agent，也可以随时把新 Agent 加入已有的 Playground 对话。
+你可以在首页输入框发第一条消息前选择多个 Agent，也可以随时把新 Agent 加入已有的对话。
 
 - 未带 `@AgentName` 的消息会发给所有参与对话的 Agent，各 Agent 可自行决定回复或不发言。
 - 使用 `@AgentName` 可以把当前轮次限定给指定的一个或多个 Agent。
@@ -51,10 +51,10 @@ Agent 不会在对话中索要任何凭证。遇到创建 Agent、连接集成�
 
 ## 会话何时被保存 [#when-the-session-is-saved]
 
-刚打开 Playground 时是一个未保存的空白视图。发送第一条消息后，这段私密对话会自动保存到 **会话** 中，方便随时回看。
+新开的对话是一个未保存的空白视图。发送第一条消息后，这段私密对话会自动保存到 **会话** 中，方便随时回看。
 
 ## 小贴士 [#tips]
 
 - 把 Agent 接入共享频道前，建议先在这里测试 **权限模式**：可以先用 *规划* 或 *请求审批* 观察它会触发哪些操作，再逐步放宽。要在输入框里直接切换模式，需将权限设为**对话、批准并修改设置**，否则请在 Agent 的**编辑**页修改。接入公开群组前，记得设为**和 agent 对话**，避免群成员批准工具调用。
-- Playground 会沿用 Agent 配置好的工作区。对于绑定 GitHub 的新单 Agent 对话，你可以在第一轮单独决定是否使用独立工作树，而不会改动 Agent 的默认配置。
-- 如果输入框提示 Agent 不可达，请先确认其 Daemon 是否在线。Playground 会话运行在参与对话的 Daemon 机器上，而不是云端。
+- 对话会沿用 Agent 配置好的工作区。对于绑定 GitHub 的新单 Agent 对话，你可以在第一轮单独决定是否使用独立工作树，而不会改动 Agent 的默认配置。
+- 如果输入框提示 Agent 不可达，请先确认其 Daemon 是否在线。会话运行在参与对话的 Daemon 机器上，而不是云端。

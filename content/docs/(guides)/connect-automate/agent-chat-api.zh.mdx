@@ -253,7 +253,7 @@ AG-UI 不会把提问和审批交给调用方。它们会在控制台中等待�
 
 ## 会话与安全 [#sessions-and-safety]
 
-通过 API 发起的对话会作为密钥所有者的普通 webchat 会话保存，来源标注为该密钥。服务账号产生的会话对整个组织可见，个人密钥产生的会话则对该用户[私有](/operate-govern/permissions-overview/session-visibility)。用量与其他对话一样计入该 Agent，详见[账单与用量](/operate-govern/billing-and-usage)。
+通过 API 发起的对话会像密钥所有者的普通对话一样保存，来源标注为该密钥。服务账号产生的会话对整个组织可见，个人密钥产生的会话则对该用户[私有](/operate-govern/permissions-overview/session-visibility)。用量与其他对话一样计入该 Agent，详见[账单与用量](/operate-govern/billing-and-usage)。
 
 <Callout type="warn">
 Agent 在每一轮收到的都是不可信输入，请按以下要求做好隔离配置：

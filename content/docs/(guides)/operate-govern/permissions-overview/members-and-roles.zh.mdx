@@ -42,7 +42,7 @@ AgentConnect 中的所有资源都归属于某个**组织**。用户必须先成
 | 查看组织级用量总计 | ✓ | ✓ | ✓ |
 | 查看完整的分析归属 | ✓ | — | — |
 | 创建资源并编辑自己可见的资源                                                      | ✓         | ✓                | —          |
-| 在 [Playground](/build-your-team/agents/playground)（控制台中显示为“试用”）中与可见的 Agent 对话 | ✓         | ✓                | ✓          |
+| [在控制台里](/build-your-team/agents/chat)与可见的 Agent 对话 | ✓         | ✓                | ✓          |
 | 使用**立即运行**手动触发定时任务                                                  | ✓         | ✓                | —          |
 | 更改自己可编辑资源的共享设置                                                      | ✓         | ✓                | —          |
 | 安装或同步 GitHub App 并管理组织机器人                                            | ✓         | ✓                | —          |
@@ -64,7 +64,7 @@ Agent 还可以进一步收窄协作者的权限：角色是**可聊天**而不�
 查看者对*配置*是只读的，不能创建、编辑或删除团队资源。不过有两项设计上的例外，分配查看者角色时需要注意：
 
 - 查看者可以修改所有者身份与自己匹配的会话的可见范围。
-- **查看者可以在 [Playground](/build-your-team/agents/playground) 中与自己能看到的任何 Agent 对话**。这会在 Daemon 上启动一次真实运行，并调用该 Agent 的完整配置（包括工具、MCP 服务器、仓库访问权限和密钥）。查看者无法修改 Agent 配置，但可以实际使用它。如需限制敏感 Agent 的访问，请通过[团队可见范围](/operate-govern/permissions-overview/team-visibility)控制，不要依赖查看者角色来隔离。
+- **查看者可以[在控制台里](/build-your-team/agents/chat)与自己能看到的任何 Agent 对话**。这会在 Daemon 上启动一次真实运行，并调用该 Agent 的完整配置（包括工具、MCP 服务器、仓库访问权限和密钥）。查看者无法修改 Agent 配置，但可以实际使用它。如需限制敏感 Agent 的访问，请通过[团队可见范围](/operate-govern/permissions-overview/team-visibility)控制，不要依赖查看者角色来隔离。
 
 ## 个人资料 [#your-profile]
 

@@ -8,7 +8,7 @@ import imgAddAgent from '@/public/images/add-agent.png'
 
 一个 **Agent** 由明确的角色职责加上 Runtime、模型、工作区、记忆、工具、权限和运行机器组成。创建完成后，你可以把它接入团队对话、代码仓库、定时任务或 Webhook。
 
-你也可以直接在 [Playground](/build-your-team/agents/playground#configure-agentconnect-from-a-conversation) 中让内置的 **AgentConnect** Agent 帮你创建。它会打开这个对话框并预填表单，方便你核对后提交。
+你也可以直接[在对话中](/build-your-team/agents/chat#configure-agentconnect-from-a-conversation)让内置的 **AgentConnect** Agent 帮你创建。它会打开这个对话框并预填表单，方便你核对后提交。
 
 打开 **Agents → 添加 Agent**：
 
@@ -32,7 +32,7 @@ import imgAddAgent from '@/public/images/add-agent.png'
 
 - **思考深度**（Claude Code）或 **推理强度**（Codex）：控制 Agent 的思考投入。具体档位由 Runtime 直接提供，请以选择器中的当前选项为准。
 - **快速模式**：**开 / 关**。在 Runtime 支持时开启更快的输出模式。
-- **权限模式**：控制 Runtime 在无需人工确认的情况下可以执行哪些操作。可用模式（包括 **自动**）由 Runtime 定义，不同工具和版本会有所差异。请以选择器里的说明为准；接入共享频道的 Agent 建议先选保守模式，之后可按 Agent 或按 Playground（控制台中显示为“试用”）会话随时调整。
+- **权限模式**：控制 Runtime 在无需人工确认的情况下可以执行哪些操作。可用模式（包括 **自动**）由 Runtime 定义，不同工具和版本会有所差异。请以选择器里的说明为准；接入共享频道的 Agent 建议先选保守模式，之后可按 Agent 或按控制台对话随时调整。
 - **执行策略**：决定 Agent 会话的隔离边界。选择器会列出当前运行位置支持的策略：单个 Daemon 自身提供的策略，或 Daemon 组中至少有一个可用成员支持的策略。可选项包括 **主机**（无隔离）、**沙箱**（SRT 进程沙箱）和 **虚拟机**（microsandbox 虚拟机）。当前环境不支持的策略仍会保留在列表中，但呈禁用状态并标记为 **不可用**，将鼠标悬停其上即可查看原因。新 Agent 在支持 `host` 时默认使用 `host`，否则使用第一个可用的沙箱。AgentConnect Cloud 不显示此选择器，因为每个会话本来就运行在独立 Pod 中。这层隔离边界与 Runtime 自身的权限模式相互独立。详见[沙箱隔离](/operate-govern/sandboxing#pick-an-execution-strategy)。
 - **记忆**：可选 **托管**（由 AgentConnect 管理的目录）、**原生**（Runtime 自身的独立记忆）或 **关闭**。
 
@@ -63,6 +63,6 @@ MCP 服务器不在此对话框中配置。请先创建 Agent，再到其 **工�
 
 点击 **创建** 后会进入该 Agent 的详情页。接下来你可以：
 
-- [在 Playground 中试用](/build-your-team/agents/playground)
+- [在控制台里与它对话](/build-your-team/agents/chat)
 - [添加集成](/connect-automate/integrations-overview)，让它在频道中响应消息
 - [微调它的配置](/build-your-team/agents/configure-an-agent)

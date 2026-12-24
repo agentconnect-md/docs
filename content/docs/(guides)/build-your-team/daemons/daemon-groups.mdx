@@ -61,7 +61,7 @@ You can also create a new agent directly on a group.
 | Managed memory (stored in AgentConnect for group agents) | The runtime's own native memory |
 | GitHub, GitLab, and Gitea workspaces (cloned again on the new member) | Scratch workspaces, and uncommitted work in any workspace |
 
-In practice, continuing a conversation after a failover starts a fresh runtime session on the new member. A webchat conversation that ran on the previous member tells you this happened instead of replying without its history. Commit and push any work you want to survive a failover.
+In practice, continuing a conversation after a failover starts a fresh runtime session on the new member. A console chat that ran on the previous member tells you this happened instead of replying without its history. Commit and push any work you want to survive a failover.
 
 For group agents, managed memory is always stored in AgentConnect instead of on a single daemon, so every member sees the same memory.
 

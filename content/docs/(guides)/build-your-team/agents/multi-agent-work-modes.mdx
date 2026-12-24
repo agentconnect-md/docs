@@ -4,12 +4,12 @@ icon: Handshake
 description: "Choose how a team of specialized agents divides responsibilities, delegates work, reviews in layers, and shares routing when needed."
 ---
 
-import imgPlayground from '@/public/images/playground.png'
+import imgChat from '@/public/images/chat.png'
 import imgAgentTopology from '@/public/images/agent-topology.png'
 
 AgentConnect works best when you split work across focused agents instead of trying to pack every job into one generalist. Most teams start with a few specialized agents, each connected to its own bot or integration. When people want to work with several agents at once, bring them into a shared conversation. When one agent needs to coordinate subtasks across others, enable agent-to-agent delegation.
 
-<Image src={imgPlayground} alt="Home composer with several agents selected for one Playground conversation" width={780} />
+<Image src={imgChat} alt="Home composer with several agents selected for one conversation" width={780} />
 
 Layered specialists are another common pattern, especially for pull-request review. Trigger fan-out and shared-bot routing are more specialized options for workflows that need parallel opinions or a single platform bot identity.
 
@@ -41,20 +41,20 @@ This setup fits roles that serve different teams or workflows whose outputs don'
 
 ## Shared conversation
 
-For live collaboration, add multiple agents to the same Playground or IM conversation. Supported chat platforms are Slack, Telegram, Discord, and Lark / Feishu.
+For live collaboration, add multiple agents to the same console chat or IM conversation. Supported chat platforms are Slack, Telegram, Discord, and Lark / Feishu.
 
 ```mermaid
 flowchart LR
-  Person["People"] --> Conversation["Playground or IM conversation"]
+  Person["People"] --> Conversation["Console chat or IM conversation"]
   Conversation --> Coding["Coding agent"]
   Conversation --> Review["Review agent"]
   Coding --> Conversation
   Review --> Conversation
 ```
 
-In Playground, a message without an explicit mention goes to every participating agent, while `@AgentName` targets only the named agents. On chat platforms, address agents using their bot identities and normal conversation trigger rules. Each agent keeps its own configuration and session while the console displays their work in one conversation.
+In a console chat, a message without an explicit mention goes to every participating agent, while `@AgentName` targets only the named agents. On chat platforms, address agents using their bot identities and normal conversation trigger rules. Each agent keeps its own configuration and session while the console displays their work in one conversation.
 
-Shared conversations are useful when people want agents to compare approaches or contribute different skills in real time. If you want one agent to coordinate others without a person steering each step, use delegation below. See [Playground](/build-your-team/agents/playground) and [Sessions](/operate-govern/sessions) for details on conversation behavior.
+Shared conversations are useful when people want agents to compare approaches or contribute different skills in real time. If you want one agent to coordinate others without a person steering each step, use delegation below. See [Chat in the console](/build-your-team/agents/chat) and [Sessions](/operate-govern/sessions) for details on conversation behavior.
 
 ## Agent-to-agent delegation
 

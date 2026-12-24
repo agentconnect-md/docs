@@ -11,6 +11,8 @@ test('old guide and API links retain their destination through both ReadMe URL f
     ['branches/1.0/guides/kubernetes-runtime-authentication', '/self-hosting/kubernetes/runtime-authentication'],
     ['reference/updateagent', '/api/agents/updateAgent'],
     ['branches/1.0/reference/updateagent', '/api/agents/updateAgent'],
+    ['docs/playground', '/build-your-team/agents/chat'],
+    ['build-your-team/agents/playground', '/build-your-team/agents/chat'],
     ['docs/linked-account-permissions', '/how-to-guides/linked-accounts'],
     ['docs/triggers%20%26%20automation', '/connect-automate/triggers-automation'],
     ['reference', '/api'],

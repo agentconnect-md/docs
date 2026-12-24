@@ -8,7 +8,7 @@ import imgAddAgent from '@/public/images/add-agent.png'
 
 An **agent** pairs a focused role with a runtime, model, workspace, memory, tools, permissions, and host machine. Once created, you can connect it to conversations, repositories, schedules, and webhooks.
 
-You can also ask the built-in **AgentConnect** agent to set one up in [Playground](/build-your-team/agents/playground#configure-agentconnect-from-a-conversation). It opens this dialog prefilled for you to review.
+You can also ask the built-in **AgentConnect** agent to set one up [in a chat](/build-your-team/agents/chat#configure-agentconnect-from-a-conversation). It opens this dialog prefilled for you to review.
 
 Open **Agents → Add agent**:
 
@@ -32,7 +32,7 @@ These options appear when the selected daemon and runtime advertise support. Exa
 
 - **Effort** (Claude Code) or **Reasoning** (Codex): Controls how much thinking the agent applies. The levels come directly from the runtime, so check the picker for the current choices on your version.
 - **Fast mode**: **On / Off**. Enables the runtime's faster-output mode when available.
-- **Permission mode**: Controls what the runtime can do without asking for approval. Available modes, including **Auto**, are defined by the runtime and vary across versions. Check the descriptions in the picker and start with a conservative setting for agents in shared channels. You can adjust the mode later per agent or per Playground session.
+- **Permission mode**: Controls what the runtime can do without asking for approval. Available modes, including **Auto**, are defined by the runtime and vary across versions. Check the descriptions in the picker and start with a conservative setting for agents in shared channels. You can adjust the mode later per agent or per console chat.
 - **Execution strategy**: Sets the isolation boundary for the agent's sessions. The picker lists the strategies available for the selected placement: what the daemon supports, or for a daemon group, what at least one serving member offers. Choices are **Host** (no boundary), **Sandbox** (an SRT process sandbox), and **VM** (a microsandbox VM). Strategies that can't run on the target still appear in the list as disabled and marked **unavailable**; hover over one to see why. New agents default to `host` where supported, and otherwise to the first available sandbox. AgentConnect Cloud hides this picker because each session already runs in its own pod. This boundary is separate from the runtime's permission mode. See [Sandboxing](/operate-govern/sandboxing#pick-an-execution-strategy).
 - **Memory**: Choose **Managed** (an AgentConnect-managed directory), **Native** (the runtime's own isolated memory), or **Off**.
 
@@ -63,6 +63,6 @@ The final **Variables and Secrets** step adds environment values owned by this a
 
 Click **Create** to open the new agent page. From there, you can:
 
-- [Try it in the Playground](/build-your-team/agents/playground)
+- [Chat with it in the console](/build-your-team/agents/chat)
 - [Add an integration](/connect-automate/integrations-overview) so it answers in a channel
 - [Fine-tune its configuration](/build-your-team/agents/configure-an-agent)
