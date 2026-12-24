@@ -189,7 +189,7 @@ docker compose --env-file compose.env -f compose.yaml -f compose.vault.yaml \
 
 ## 文件传输与对象存储 [#file-transfer-and-the-object-store]
 
-控制台的文件传输功能需要兼容 S3 的对象存储。配置后，用户可以在 [Playground](/build-your-team/agents/playground#attach-files) 消息中附加任意文件，控制台也能下载不超过存储上限的工作区文件。文件数据通过短时有效的签名 URL 在浏览器或 Daemon 与对象存储之间直传，控制平面只负责签发 URL，不接触文件内容。未配置对象存储时，只能附加图片，工作区文件需经由控制平面中转下载，单文件上限为 8 MiB。
+控制台的文件传输功能需要兼容 S3 的对象存储。配置后，用户可以在[控制台对话](/build-your-team/agents/chat#attach-files)的消息中附加任意文件，控制台也能下载不超过存储上限的工作区文件。文件数据通过短时有效的签名 URL 在浏览器或 Daemon 与对象存储之间直传，控制平面只负责签发 URL，不接触文件内容。未配置对象存储时，只能附加图片，工作区文件需经由控制平面中转下载，单文件上限为 8 MiB。
 
 签名 URL 必须使用 `https://`。由于浏览器和 Daemon 会直连对象存储，存储端点需要具备它们信任的 HTTPS 证书。
 

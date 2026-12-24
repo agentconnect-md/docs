@@ -5,7 +5,7 @@
     "workspaces-and-repos",
     "configure-an-agent",
     "assistant-mode",
-    "playground"
+    "chat"
   ],
   "title": "Agents"
 }

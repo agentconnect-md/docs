@@ -7,7 +7,7 @@ description: "查看 Agent 的运行记录、检查会话记录，并了解会�
 import imgSessionDetail from '@/public/images/session-detail.png'
 import imgSessionsList from '@/public/images/sessions-list.png'
 
-**会话**记录了 Agent 在 Slack 线程、GitHub 事件、Linear 委派、Webhook、定时任务以及 Playground（控制台中显示为“试用”）中的每一次运行。你在列表中看到的是各条[会话可见范围](/operate-govern/permissions-overview/session-visibility)允许访问的记录。Agent 的团队可见范围单独控制对该 Agent 的访问，不会隐藏你有权查看的会话。
+**会话**记录了 Agent 在 Slack 线程、GitHub 事件、Linear 委派、Webhook、定时任务以及控制台对话中的每一次运行。你在列表中看到的是各条[会话可见范围](/operate-govern/permissions-overview/session-visibility)允许访问的记录。Agent 的团队可见范围单独控制对该 Agent 的访问，不会隐藏你有权查看的会话。
 
 <Image src={imgSessionDetail} alt="一条会话记录，其中 Agent 的计划、文件编辑和工具输出已展开" width={900} />
 
@@ -31,7 +31,7 @@ import imgSessionsList from '@/public/images/sessions-list.png'
 
 根据 Agent 的权限模式，Runtime 可能会在轮次中途停下来，在执行操作前请求确认。此时轮次会等待审批，你可以在三个地方处理：
 
-- **在控制台中**：任何有权限编辑该 Agent 的人都可以审批，包括不在指定成员列表里的组织所有者。你可以从 Agent 页面操作，或者在会话可见范围允许时直接从会话页面操作。通知铃铛会新增一条未读的**需要审批**提醒并指向等待中的会话，审批完成后自动标记为已解决。在 Playground 或 [Agent 对话 API](/connect-automate/agent-chat-api) 对话中，除非 Agent 设为**和 agent 对话**，对话所有者也可以直接在输入框上方的待审批请求中处理。
+- **在控制台中**：任何有权限编辑该 Agent 的人都可以审批，包括不在指定成员列表里的组织所有者。你可以从 Agent 页面操作，或者在会话可见范围允许时直接从会话页面操作。通知铃铛会新增一条未读的**需要审批**提醒并指向等待中的会话，审批完成后自动标记为已解决。在控制台对话或 [Agent 对话 API](/connect-automate/agent-chat-api) 对话中，除非 Agent 设为**和 agent 对话**，对话所有者也可以直接在输入框上方的待审批请求中处理。
 - **在 Slack 或 Teams 私信中**：如果对话里没有发出审批卡片，或者对话里只允许编辑者审批但发起人不是编辑者，Agent 会把同一张卡片私信发给一位有审批权限且已[关联 Slack 或 Microsoft 账号](/how-to-guides/linked-accounts)的成员。私信里附带会话链接，在 Slack 上还会附上触发该次工作的原始消息链接。在私信中审批与在控制台中操作效果完全一致，控制台会记录最终审批人。
 - **在对话中**：当 Agent 的[**聊天中可以做什么**](/build-your-team/agents/configure-an-agent#what-people-can-do-in-chat)允许批准工具调用时（默认开启），Slack、Telegram、Discord、Lark / 飞书、Google Chat 和 Microsoft Teams 会直接把审批卡片发到当前工作位置（对话线程、Telegram 话题或回复链）。卡片提供 Runtime 自身的选项，在 Runtime 支持时也包括“始终允许”该工具。如果 Slack 开启了**遵循 Slack 访问权限**，或 Teams 开启了**要求 Microsoft Teams 访问权限**，则只有 Agent 的编辑者可以操作；未启用权限同步时，对话中的任何成员都可以审批。无权操作的人点击按钮时，只有本人会看到拒绝提示，其他人看到的卡片状态不变。
 
@@ -52,7 +52,7 @@ import imgSessionsList from '@/public/images/sessions-list.png'
 
 ## 当多个 Agent 共享一个对话时 [#when-several-agents-share-a-conversation]
 
-每个 Agent 依然在各自的会话中运行，使用各自的配置和权限。在多 Agent 参与的 Playground 或受支持的 IM 对话（Slack、Telegram、Discord、Lark、飞书）中，控制台会将这些参与者的会话整合为一个对话视图，按 Agent 标注各自的活动并汇总当前用量。
+每个 Agent 依然在各自的会话中运行，使用各自的配置和权限。在多 Agent 参与的控制台对话或受支持的 IM 对话（Slack、Telegram、Discord、Lark、飞书）中，控制台会将这些参与者的会话整合为一个对话视图，按 Agent 标注各自的活动并汇总当前用量。
 
 这种整合只是展示视图，不会改变权限边界。你只能看到各条会话可见范围允许的内容，包括所属 Agent 页面对你隐藏但会话本身可读的记录。关于多 Agent 协作方式，见[多 Agent 工作模式](/build-your-team/agents/multi-agent-work-modes)。
 
@@ -88,7 +88,7 @@ import imgSessionsList from '@/public/images/sessions-list.png'
 
 进行中的会话会实时更新。对于你有权继续的会话，会话页面下方会提供输入框：
 
-- **Playground 和 webchat**：照常直接在浏览器中继续对话。
+- **控制台对话**：照常直接在浏览器中继续对话。
 - **聊天平台**（Slack 线程、Telegram 或 Discord 聊天、Lark / 飞书对话）：你在控制台发送的消息会先同步到原始对话线程中，让原频道里的人看到是什么改变了 Agent 的上下文，随后 Agent 按该会话原有的输出模式回复。
 - **GitHub、GitLab、Webhook 或定时任务事件**：仅在控制台中继续，不会向 Pull Request、Issue 或原始事件来源回发任何内容。
 

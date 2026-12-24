@@ -18,7 +18,7 @@ AgentConnect 遵循一条核心架构原则：**控制平面不经过实时消�
 - 通过 [ACP](https://agentclientprotocol.com) 启动并驱动本地已安装的 Agent Runtime（例如 Claude Code 和 Codex）。
 - 在本地管理 Agent 的工作目录、Git 检出和会话记录。
 
-**Relay** 是可选的公网入口，负责接收基于回调的 Slack 和 Lark / 飞书请求、GitHub / GitLab 与通用 Webhook、[Linear](/connect-automate/triggers-automation/linear) Agent 事件，以及 Webchat（[Playground](/build-your-team/agents/playground) 背后的浏览器通道），并将请求转发给对应的 Daemon。Relay 不会持久化消息内容。
+**Relay** 是可选的公网入口，负责接收基于回调的 Slack 和 Lark / 飞书请求、GitHub / GitLab 与通用 Webhook、[Linear](/connect-automate/triggers-automation/linear) Agent 事件，以及[控制台里的对话](/build-your-team/agents/chat)，并将请求转发给对应的 Daemon。Relay 不会持久化消息内容。
 
 **控制平面**负责认证、组织、权限、Agent 调度放置、集成、定时任务以及控制元数据，同时保存经过明确批准的[知识库和托管技能](/build-your-team/knowledge)，并协调所有 Daemon。
 

@@ -18,7 +18,7 @@ AgentConnect follows one core architectural rule: **the Control Plane is not on 
 - Launches and drives installed agent runtimes such as Claude Code and Codex over [ACP](https://agentclientprotocol.com).
 - Manages the agents' working directories, git checkouts, and transcripts locally.
 
-**The Relay** is optional public ingress. It terminates callback-based Slack and Lark / Feishu traffic, GitHub, GitLab, and generic webhooks, [Linear](/connect-automate/triggers-automation/linear) agent events, and webchat (the browser transport behind the [Playground](/build-your-team/agents/playground)), then forwards each request to the owning daemon. It doesn't store message content.
+**The Relay** is optional public ingress. It terminates callback-based Slack and Lark / Feishu traffic, GitHub, GitLab, and generic webhooks, [Linear](/connect-automate/triggers-automation/linear) agent events, and [chat in the console](/build-your-team/agents/chat), then forwards each request to the owning daemon. It doesn't store message content.
 
 **The Control Plane** handles authentication, organizations, permissions, placement, integrations, schedules, and control metadata. It also stores explicitly approved [Knowledge and managed skills](/build-your-team/knowledge) and coordinates the daemon fleet.
 

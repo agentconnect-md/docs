@@ -182,7 +182,7 @@ Secret 中的**键名直接对应环境变量**：`<PREFIX>MODEL_TOKEN` 和 `<PR
 接入兼容 S3 的对象存储后，会同时开启两项能力：
 
 - **Source Cache**：新启动的沙箱会直接从对象存储里的 bundle 初始化 Git 仓库，不用每次都从源仓库完整克隆。沙箱 Pod 不会持有存储桶凭证，只拿到针对单个对象的短时签名链接。
-- **控制台文件传输**：用户可以在 [Playground](/build-your-team/agents/playground#attach-files) 消息里附加任意文件，控制台也可以下载大文件或二进制工作区文件。文件字节直接在浏览器、Daemon（或其 Pod）和对象存储之间传输，控制平面只负责签发链接。集群外自托管的 Daemon 同样适用。
+- **控制台文件传输**：用户可以在[控制台对话](/build-your-team/agents/chat#attach-files)的消息里附加任意文件，控制台也可以下载大文件或二进制工作区文件。文件字节直接在浏览器、Daemon（或其 Pod）和对象存储之间传输，控制平面只负责签发链接。集群外自托管的 Daemon 同样适用。
 
 不配置对象存储时，这两项能力都处于关闭状态：克隆直接走源仓库，消息里只能附加图片，工作区下载则经由控制平面中转且单文件上限为 8 MiB。
 
@@ -332,7 +332,7 @@ kubectl -n agentconnect describe httproute agentconnect
 
 打开最终的 Web 地址并登录。Daemon 池会自动注册为 **Kubernetes 集群**，不需要复制**添加 Daemon** 命令，也不用安装宿主机 CLI。
 
-新建一个 Agent，运行环境选择 **Kubernetes 集群**，再从 Runtime 沙箱镜像上报的 Runtime 列表中选一个。给它配上对应的模型凭证：可以按 Agent 或组织配置[变量或密钥](/build-your-team/variables-and-secrets)，也可以按[为所有 Agent 提供模型凭证](#model-credentials-for-every-agent)做全局配置。然后在 Playground（控制台中显示为“试用”）里发一条消息，确认 Agent 成功拿到沙箱和持久化工作区。
+新建一个 Agent，运行环境选择 **Kubernetes 集群**，再从 Runtime 沙箱镜像上报的 Runtime 列表中选一个。给它配上对应的模型凭证：可以按 Agent 或组织配置[变量或密钥](/build-your-team/variables-and-secrets)，也可以按[为所有 Agent 提供模型凭证](#model-credentials-for-every-agent)做全局配置。然后在控制台里给它发一条消息，确认 Agent 成功拿到沙箱和持久化工作区。
 
 ## 下一步 [#next]
 

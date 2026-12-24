@@ -17,7 +17,7 @@ import imgProposalCard from '@/public/images/assistant-mode-proposal-card.png'
 
 ## 开启后有什么不同 [#what-changes]
 
-- **每个对话一条上下文。** 每个频道、群组私信、私信和 Playground 对话都对应一个长期会话，隔了很久再来，Agent 也记得这里说过什么。Daemon 支持[自动](/connect-automate/integrations-overview#session-mode)模式时，这个会话就是该对话的协调会话：简单问题直接回答，较长的工作则新建任务在后台完成。
+- **每个对话一条上下文。** 每个频道、群组私信、私信和控制台对话都对应一个长期会话，隔了很久再来，Agent 也记得这里说过什么。Daemon 支持[自动](/connect-automate/integrations-overview#session-mode)模式时，这个会话就是该对话的协调会话：简单问题直接回答，较长的工作则新建任务在后台完成。
 - **跟进。** 让它盯着某件事，它会自己回头检查，有变化时告诉你。
 - **动手之前先问。** 检查中发现值得做的事，Agent 会发出提议，等人批准。
 - **了解新加入的对话。** 被加进频道后，它会把近期历史读一遍，做个自我介绍，并提出几件可以帮忙的事。
@@ -94,7 +94,7 @@ import imgProposalCard from '@/public/images/assistant-mode-proposal-card.png'
 
 <Image src={imgProposalCard} alt="Slack 频道里的一条跟进请求，以及五分钟后 Agent 检查后发出的提议，带 Approve 和 Deny 按钮" width={820} />
 
-在 Playground 对话里，提议会出现在输入框上方的待处理请求中。在其他平台上，以及与其他组织共享的对话里，卡片会发到负责人的私信，或者留在**动态**中。
+在控制台对话里，提议会出现在输入框上方的待处理请求中。在其他平台上，以及与其他组织共享的对话里，卡片会发到负责人的私信，或者留在**动态**中。
 
 提议在 24 小时后过期，过期后不会再执行。如果已批准的提议在执行途中因重启中断，系统不会自动重跑，而是会在对话中提示结果不确定，需要人工确认。
 

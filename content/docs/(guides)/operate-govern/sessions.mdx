@@ -7,7 +7,7 @@ description: "Review agent runs, inspect transcripts, and understand where sessi
 import imgSessionDetail from '@/public/images/session-detail.png'
 import imgSessionsList from '@/public/images/sessions-list.png'
 
-**Sessions** records every agent run across Slack threads, GitHub events, Linear delegations, webhooks, schedules, and the Playground. You see the runs allowed by each [session audience](/operate-govern/permissions-overview/session-visibility). An Agent's Team visibility controls access to that Agent separately and doesn't hide sessions you're allowed to read.
+**Sessions** records every agent run across Slack threads, GitHub events, Linear delegations, webhooks, schedules, and console chats. You see the runs allowed by each [session audience](/operate-govern/permissions-overview/session-visibility). An Agent's Team visibility controls access to that Agent separately and doesn't hide sessions you're allowed to read.
 
 <Image src={imgSessionDetail} alt="A session transcript with the agent's plan, file edits, and tool output expanded" width={900} />
 
@@ -31,7 +31,7 @@ The transcript separates messages, reasoning, plans, tool calls, and file edits.
 
 Depending on the agent's permission mode, a runtime can pause mid-turn and ask before taking an action. The turn waits until someone responds, which can happen in three places:
 
-- **In the console**: Anyone who can edit the agent can approve or deny the request, including an organization Owner who isn't on its Selected list. Respond from the agent page, or from the session page if the session's audience lets you open it. The notification bell adds an unread **Approval needed** item pointing to the waiting session and marks it resolved once answered. In a Playground or [agent chat API](/connect-automate/agent-chat-api) conversation, the conversation owner can also respond to pending requests above the composer, unless the agent is set to **Talk to the agent**.
+- **In the console**: Anyone who can edit the agent can approve or deny the request, including an organization Owner who isn't on its Selected list. Respond from the agent page, or from the session page if the session's audience lets you open it. The notification bell adds an unread **Approval needed** item pointing to the waiting session and marks it resolved once answered. In a console chat or an [agent chat API](/connect-automate/agent-chat-api) conversation, the conversation owner can also respond to pending requests above the composer, unless the agent is set to **Talk to the agent**.
 - **In a Slack or Teams direct message**: When no card is posted in the conversation, or when only editors can respond there and the person who asked isn't one, the agent sends the same card in a DM to one eligible editor who has [linked their Slack or Microsoft account](/how-to-guides/linked-accounts). The DM links to the session and, on Slack, to the message that started the run. Answering there works the same as answering in the console, and the console records who decided.
 - **In the conversation**: When the agent's [**What people can do in chat**](/build-your-team/agents/configure-an-agent#what-people-can-do-in-chat) setting includes approving tool calls (on by default), Slack, Telegram, Discord, Lark / Feishu, Google Chat, and Microsoft Teams post the approval card where the work is happening: in the thread, or in the Telegram topic or reply chain. The card presents the runtime's own options, including always allowing a tool when the runtime supports it. On Slack with **Follow Slack access** enabled, or Teams with **Require Microsoft Teams access** enabled, only the agent's editors can respond; when permissions aren't synced that way, anyone in the conversation can. If someone without permission clicks a button, only they see the refusal, and the card stays unchanged for everyone else.
 
@@ -52,7 +52,7 @@ AgentConnect rechecks edit permission and the linked account when the recipient 
 
 ## When several agents share a conversation
 
-Each agent still runs in its own session with its own configuration and permissions. In a multi-agent Playground or supported IM conversation (Slack, Telegram, Discord, Lark, and Feishu), the console groups those participant sessions into one conversation view with attributed activity and combined current usage.
+Each agent still runs in its own session with its own configuration and permissions. In a multi-agent console chat or supported IM conversation (Slack, Telegram, Discord, Lark, and Feishu), the console groups those participant sessions into one conversation view with attributed activity and combined current usage.
 
 This grouping is only a view over the sessions, not a new permission boundary. You see only the participant work allowed by each session's audience, including readable work from an Agent whose page is hidden from you. See [Multi-agent work modes](/build-your-team/agents/multi-agent-work-modes) for ways to coordinate multiple agents.
 
@@ -88,7 +88,7 @@ Delegated work runs in a linked child session and inherits the parent session's 
 
 Running sessions update in real time, and the session page shows a composer for sessions you're allowed to continue:
 
-- **Playground and webchat**: Continue directly in the browser, as usual.
+- **Console chats**: Continue directly in the browser, as usual.
 - **Chat platforms** (Slack threads, Telegram or Discord chats, Lark / Feishu conversations): Your message from the console is mirrored into the original thread first so people there can see what changed the agent's context. The agent's reply follows that session's normal output mode.
 - **GitHub, GitLab, webhook, or schedule events**: Continued in the console only. Nothing is posted back to the pull request, issue, or original event source.
 

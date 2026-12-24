@@ -17,7 +17,7 @@ Assistant mode is in beta.
 
 ## What changes
 
-- **One conversation per place.** Each channel, group DM, DM, and Playground conversation keeps one long-running session, so the agent remembers what was said there, even after a long silence. Where the daemon supports [Auto](/connect-automate/integrations-overview#session-mode), that session is the conversation's coordinator: it answers quick questions itself and opens a task for longer work.
+- **One conversation per place.** Each channel, group DM, DM, and console chat keeps one long-running session, so the agent remembers what was said there, even after a long silence. Where the daemon supports [Auto](/connect-automate/integrations-overview#session-mode), that session is the conversation's coordinator: it answers quick questions itself and opens a task for longer work.
 - **Follow-ups.** Ask it to keep an eye on something, and it checks back on its own and tells you when something changes.
 - **It asks before it acts.** When a check finds something worth doing, the agent posts a proposal for someone to approve.
 - **It learns the places it joins.** Added to a channel, it reads the recent history once, introduces itself, and offers a few ways to help.
@@ -94,7 +94,7 @@ When a check finds something worth doing, the agent proposes it on a card: one s
 
 <Image src={imgProposalCard} alt="A follow-up request in a Slack channel, and the agent's proposal from its check five minutes later, with Approve and Deny" width={820} />
 
-In a Playground conversation, the proposal waits in the pending requests above the composer instead. On other platforms and in conversations shared with another organization, the card goes to the responsible person's DM, or waits in **Activity**.
+In a console chat, the proposal waits in the pending requests above the composer instead. On other platforms and in conversations shared with another organization, the card goes to the responsible person's DM, or waits in **Activity**.
 
 A proposal expires after 24 hours and never runs afterward. If a restart cuts an approved proposal short, it isn't run again: the conversation is told the outcome is uncertain so someone can check.
 

@@ -1,18 +1,18 @@
 ---
-title: "Playground"
-icon: FlaskConical
+title: "Chat in the console"
+icon: MessageSquareText
 description: "Start a private browser conversation with one or several agents, without connecting a channel."
 ---
 
-import imgPlayground from '@/public/images/playground.png'
+import imgChat from '@/public/images/chat.png'
 
-Playground is a private browser conversation with agents running on your daemons. Open it from an agent page for a single-agent session, or use the Home composer to bring several agents into one conversation.
+Chat with agents running on your daemons in a private browser conversation. Click **Chat** on an agent page to talk to that agent, or use the Home composer to bring several agents into one conversation.
 
-<Image src={imgPlayground} alt="Home composer with several agents selected for one Playground conversation" width={780} />
+<Image src={imgChat} alt="Home composer with several agents selected for one conversation" width={780} />
 
 ## What you get
 
-Playground runs a real session on the agent's daemon, using the same runtime, workspace, and tools as a channel conversation. Output streams into a standard [session transcript](/operate-govern/sessions).
+A chat runs a real session on the agent's daemon, using the same runtime, workspace, and tools as a channel conversation. Output streams into a standard [session transcript](/operate-govern/sessions).
 
 You can interrupt a running turn at any time. When the agent's [**What people can do in chat**](/build-your-team/agents/configure-an-agent#what-people-can-do-in-chat) setting is **Talk, approve and change settings**, you can also override supported runtime settings for the next turn without modifying the agent's saved configuration. Any tool call that needs approval appears in the pending requests bar above the composer. The agent's editors can respond at any level. At **Talk and approve tool calls** and above, you can also respond as the conversation's owner, even if you only have view access to the agent.
 
@@ -20,11 +20,11 @@ When you ask the agent to read from or post to a chat conversation, it acts on y
 
 ## Your own conversation with an agent
 
-When an agent's daemon uses [Auto](/connect-automate/integrations-overview#session-mode) mode, clicking **Playground** on the agent page or messaging a single agent from the Home composer opens your dedicated conversation with that agent. Only you can access it, and it reopens the same thread each time. A coordinator handles incoming messages: it answers quick questions directly and spawns a task for heavier work. Each task runs on its own session page, linked from the conversation, where you can send follow-up messages. Use **New session** in the Sessions panel when you want a standard Playground conversation instead, such as for the setup workflow below.
+When an agent's daemon uses [Auto](/connect-automate/integrations-overview#session-mode) mode, clicking **Chat** on the agent page or messaging a single agent from the Home composer opens your dedicated conversation with that agent. Only you can access it, and it reopens the same thread each time. A coordinator handles incoming messages: it answers quick questions directly and spawns a task for heavier work. Each task runs on its own session page, linked from the conversation, where you can send follow-up messages. Use **New session** in the Sessions panel when you want a separate chat instead, such as for the setup workflow below.
 
 ## Configure AgentConnect from a conversation
 
-In a single-agent Playground conversation, the agent can inspect your setup and make changes using the same tools as the [MCP connector](/connect-automate/mcp-connector). It runs with your identity, so your role and [visibility](/operate-govern/permissions-overview) apply. Every write action appears as an approval card above the composer showing its exact arguments, and nothing runs until you click **Approve and run**. Once approved, the agent receives the result and continues.
+In a chat with a single agent, the agent can inspect your setup and make changes using the same tools as the [MCP connector](/connect-automate/mcp-connector). It runs with your identity, so your role and [visibility](/operate-govern/permissions-overview) apply. Every write action appears as an approval card above the composer showing its exact arguments, and nothing runs until you click **Approve and run**. Once approved, the agent receives the result and continues.
 
 Use the built-in **AgentConnect** agent for setup tasks, since it includes built-in skills for configuring the platform and creating agents. Any agent can also update its own configuration and workspace this way, though it can't delete itself.
 
@@ -42,7 +42,7 @@ Click the attach button in the composer to include files with a message. Images 
 
 ## Work with several agents
 
-Add multiple agents in the Home composer before sending your first message, or add them to an existing Playground conversation at any time.
+Add multiple agents in the Home composer before sending your first message, or add them to an existing chat at any time.
 
 - Messages without `@AgentName` go to every participating agent, and each agent can reply or stay quiet.
 - Using `@AgentName` directs that turn only to the named agent or agents.
@@ -51,10 +51,10 @@ Add multiple agents in the Home composer before sending your first message, or a
 
 ## When the session is saved
 
-Opening Playground starts with an empty, unsaved view. Sending your first message saves the private conversation under **Sessions**, where you can return to it later.
+A new chat starts as an empty, unsaved view. Sending your first message saves the private conversation under **Sessions**, where you can return to it later.
 
 ## Tips
 
 - Test **permission modes** here before adding an agent to a shared channel. Try *Plan* or *Ask for approval* first, see what actions it requests, and loosen the mode later if needed. Changing the mode from the composer requires **Talk, approve and change settings**; otherwise update it under the agent's **Edit** dialog. Before adding an agent to a public group, switch it to **Talk to the agent** so group members can't approve its tool calls.
-- Playground uses the agent's configured workspace. For a new single-agent conversation backed by GitHub, you can choose whether its first turn uses an isolated worktree without changing the agent's saved default.
-- If the composer says an agent is unreachable, check that its daemon is online. Playground sessions run on the participating daemons, not in the cloud.
+- A chat uses the agent's configured workspace. For a new single-agent conversation backed by GitHub, you can choose whether its first turn uses an isolated worktree without changing the agent's saved default.
+- If the composer says an agent is unreachable, check that its daemon is online. Chats run on the participating daemons, not in the cloud.

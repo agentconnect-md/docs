@@ -4,12 +4,12 @@ icon: Handshake
 description: "选择一个由专项 Agent 组成的团队如何划分职责、委派工作、分层评审，以及在需要时共享路由。"
 ---
 
-import imgPlayground from '@/public/images/playground.png'
+import imgChat from '@/public/images/chat.png'
 import imgAgentTopology from '@/public/images/agent-topology.png'
 
 在 AgentConnect 中，与其把所有职责塞进一个通用 Agent，不如拆成多个各司其职的专项 Agent。大多数团队可以从几个职责单一的 Agent 起步，每个 Agent 各自绑定独立的机器人或集成。需要同时和多个 Agent 讨论时，可以把它们拉进同一个共享对话；需要由一个 Agent 统筹并拆分子任务时，再开启 Agent 之间的委派。
 
-<Image src={imgPlayground} alt="首页输入框中选择了多个 Agent，用于同一个 Playground 对话" width={780} />
+<Image src={imgChat} alt="首页输入框中选择了多个 Agent，用于同一个对话" width={780} />
 
 分层专项 Agent 是另一类常见做法，尤其适合 Pull Request 评审。至于触发器扇出和共享机器人路由，则适合需要并行给出独立意见，或希望对外保持单一机器人身份的特定工作流。
 
@@ -41,20 +41,20 @@ flowchart LR
 
 ## 共享对话 [#shared-conversation]
 
-需要实时协作时，可以把多个 Agent 拉进同一个 Playground（控制台中显示为“试用”）或 IM 对话。支持的聊天平台包括 Slack、Telegram、Discord 和 Lark / 飞书。
+需要实时协作时，可以把多个 Agent 拉进同一个控制台对话或 IM 对话。支持的聊天平台包括 Slack、Telegram、Discord 和 Lark / 飞书。
 
 ```mermaid
 flowchart LR
-  Person["People"] --> Conversation["Playground or IM conversation"]
+  Person["People"] --> Conversation["Console chat or IM conversation"]
   Conversation --> Coding["Coding agent"]
   Conversation --> Review["Review agent"]
   Coding --> Conversation
   Review --> Conversation
 ```
 
-在 Playground 中，未明确 `@` 的消息会发给所有参与对话的 Agent，而 `@AgentName` 只会触发被点名的 Agent。在聊天平台里，则通过各自的机器人身份和常规触发规则来调用。控制台会把所有参与者的回复整合在同一个对话视图里，但每个 Agent 仍维护各自独立的配置和会话。
+在控制台对话中，未明确 `@` 的消息会发给所有参与对话的 Agent，而 `@AgentName` 只会触发被点名的 Agent。在聊天平台里，则通过各自的机器人身份和常规触发规则来调用。控制台会把所有参与者的回复整合在同一个对话视图里，但每个 Agent 仍维护各自独立的配置和会话。
 
-当团队希望多个 Agent 实时对比方案或各自贡献专长时，共享对话很顺手。如果想让一个 Agent 自主协调其他 Agent，而不需要人工逐步指挥，请改用下面的委派模式。对话行为详见 [Playground](/build-your-team/agents/playground) 和[会话](/operate-govern/sessions)。
+当团队希望多个 Agent 实时对比方案或各自贡献专长时，共享对话很顺手。如果想让一个 Agent 自主协调其他 Agent，而不需要人工逐步指挥，请改用下面的委派模式。对话行为详见[在控制台里对话](/build-your-team/agents/chat)和[会话](/operate-govern/sessions)。
 
 ## Agent 之间的委派 [#agent-to-agent-delegation]
 

@@ -38,7 +38,7 @@ Other runtime behavior settings include:
 
 - **Talk to the agent**: People can only chat with the agent. Any tool call requiring approval goes to the agent's editors in the console or by direct message.
 - **Talk and approve tool calls**: The default. People can also respond to tool approval prompts from the agent's permission mode (allow once, always allow that tool, or deny).
-- **Talk, approve and change settings**: People can also change the model, effort, permission mode, and fast mode from chat using [in-conversation commands](/connect-automate/integrations-overview#in-conversation-commands) or Playground controls.
+- **Talk, approve and change settings**: People can also change the model, effort, permission mode, and fast mode from chat using [in-conversation commands](/connect-automate/integrations-overview#in-conversation-commands) or the controls in a console chat.
 
 Who counts as "people" depends on whether AgentConnect can identify the sender:
 
@@ -46,7 +46,7 @@ Who counts as "people" depends on whether AgentConnect can identify the sender:
 - **Slack, with [Follow Slack access](/operate-govern/permissions-overview/session-visibility#follow-slack-access) on**: Only the agent's editors, matched by the Slack account linked under **Your profile → Sign-in methods** (see [Linked accounts](/how-to-guides/linked-accounts)). Anyone else who tries gets a private notice that only an Agent editor can act, and unlinked users see instructions to link their account. When a non-editor sends the request, an editor also receives the approval card in a direct message.
 - **Microsoft Teams, with [Require Microsoft Teams access](/connect-automate/chat-platforms/msteams#follow-teams-access) on**: Only the agent's editors, matched by their linked Microsoft account. Anyone else receives a private notice that only an Agent editor can act. When a non-editor sends the request, an editor also gets the approval card in their 1:1 chat with the bot.
 - **Other chat platforms (with In chat set to Everyone in the conversation), or Slack and Teams with those settings off**: Anyone who can talk to the agent in that conversation.
-- **The Playground and the [agent chat API](/connect-automate/agent-chat-api)**: The agent's editors, plus the conversation's owner at the second and third levels even if they only have view access to the agent. Chat API conversations belong to the API key's owner.
+- **Console chats and the [agent chat API](/connect-automate/agent-chat-api)**: The agent's editors, plus the conversation's owner at the second and third levels even if they only have view access to the agent. Chat API conversations belong to the API key's owner.
 
 These rules apply at every level:
 

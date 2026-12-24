@@ -189,7 +189,7 @@ This command is resumable, and you can rerun it after rotating the Transit key. 
 
 ## File transfer and the object store
 
-Console file transfer requires an S3-compatible object store. With one configured, users can attach any file to a [Playground](/build-your-team/agents/playground#attach-files) message, and the console can download workspace files up to the store's size limit. File bytes transfer directly between the browser or daemon and the store using short-lived signed URLs. The Control Plane only signs those URLs and doesn't see file contents. Without an object store, only images can be attached, and workspace downloads pass through the Control Plane with an 8 MiB per-file limit.
+Console file transfer requires an S3-compatible object store. With one configured, users can attach any file to a message [in a console chat](/build-your-team/agents/chat#attach-files), and the console can download workspace files up to the store's size limit. File bytes transfer directly between the browser or daemon and the store using short-lived signed URLs. The Control Plane only signs those URLs and doesn't see file contents. Without an object store, only images can be attached, and workspace downloads pass through the Control Plane with an 8 MiB per-file limit.
 
 Signed URLs must use `https://`. Because browsers and daemons connect to the store directly, the store needs an HTTPS origin they trust.
 

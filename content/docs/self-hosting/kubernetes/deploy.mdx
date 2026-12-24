@@ -182,7 +182,7 @@ Two rules apply:
 An S3-compatible object store enables two features:
 
 - **Source Cache**: New sandboxes start their Git clone from a bundle in the store instead of fetching the entire repository from its origin. Sandbox pods don't have bucket credentials, only short-lived signed links for single objects.
-- **Console file transfer**: Users can attach any file to a [Playground](/build-your-team/agents/playground#attach-files) message, and the console can download large or binary workspace files. File bytes transfer directly between the browser, the daemon or its pod, and the store. The Control Plane only signs the links. This works for every daemon, including self-hosted daemons outside the cluster.
+- **Console file transfer**: Users can attach any file to a message [in a console chat](/build-your-team/agents/chat#attach-files), and the console can download large or binary workspace files. File bytes transfer directly between the browser, the daemon or its pod, and the store. The Control Plane only signs the links. This works for every daemon, including self-hosted daemons outside the cluster.
 
 Without an object store, both features stay off: clones fetch from the origin, only images can be attached, and workspace downloads pass through the Control Plane with an 8 MiB per-file limit.
 
@@ -332,7 +332,7 @@ If the parent Gateway is in another namespace, its listener must allow routes fr
 
 Open the final Web URL and sign in. The daemon pool registers itself as **Kubernetes cluster**, so you don't need to copy an **Add daemon** command or install the host CLI.
 
-Create an agent, choose **Kubernetes cluster**, and select one of the runtimes reported by the runtime-sandbox image. Provide the model credential that runtime expects, either per agent or organization as a [variable or secret](/build-your-team/variables-and-secrets), or once for the whole install as described in [Model credentials for every agent](#model-credentials-for-every-agent). Then send a message in the Playground and confirm the agent gets a sandbox and persistent workspace.
+Create an agent, choose **Kubernetes cluster**, and select one of the runtimes reported by the runtime-sandbox image. Provide the model credential that runtime expects, either per agent or organization as a [variable or secret](/build-your-team/variables-and-secrets), or once for the whole install as described in [Model credentials for every agent](#model-credentials-for-every-agent). Then send it a message in the console and confirm the agent gets a sandbox and persistent workspace.
 
 ## Next
 
